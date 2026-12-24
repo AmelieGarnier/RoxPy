@@ -1,45 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoxPy — Apprends Python en jouant</title>
+<meta name="description" content="Un jeu d'aventure gratuit pour apprendre Python dans ton navigateur : 35 zones, de vrais exercices de code et un renard qui évolue avec toi.">
+<meta name="theme-color" content="#0D1424">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RoxPy — Apprends Python en jouant">
+<meta property="og:description" content="35 zones, de vrais exercices de code et un renard qui évolue avec toi. Gratuit, sans rien installer.">
+<meta property="og:image" content="https://ameliegarnier.github.io/RoxPy/assets/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .35s,color .35s;
---bg:#FAFAF8;--card:#FFFFFF;--card2:#F4F2EC;--border:#E6E2D6;--text:#132238;--muted:#8B8776;--accent:#FF7A00;--accent-soft:color-mix(in oklab, var(--accent) 12%, #ffffff);--green:#2E7D32;--green-soft:#E4F1E4;--gold:#F6B73C;--lock:#DDD8CA;--shadow:0 2px 14px rgba(19,34,56,.08);}
-body[data-theme="dark"]{--bg:#132238;--card:#0D1424;--card2:#101A2E;--border:#22334D;--text:#DCE3EA;--muted:#7D8AA3;--accent:#FF8A1E;--accent-soft:color-mix(in oklab, var(--accent) 18%, #0D1424);--green:#73C088;--green-soft:#1B3226;--gold:#F6B73C;--lock:#2C3A56;--shadow:0 4px 18px rgba(0,0,0,.4);}
+body{margin:0;-webkit-font-smoothing:antialiased;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .35s,color .35s;
+--bg:#FAFAF8;--card:#FFFFFF;--card2:#F4F2EC;--border:#E6E2D6;--text:#132238;--muted:#6B6757;--accent:#FF7A00;--accent-ink:color-mix(in oklab, var(--accent) 68%, #000);--on-accent:#1a130b;--accent-soft:color-mix(in oklab, var(--accent) 12%, #ffffff);--green:#2E7D32;--green-soft:#E4F1E4;--gold:#F6B73C;--lock:#DDD8CA;--shadow:0 2px 14px rgba(19,34,56,.08);}
+body[data-theme="dark"]{--bg:#132238;--card:#0D1424;--card2:#101A2E;--border:#22334D;--text:#DCE3EA;--muted:#93A0B8;--accent:#FF8A1E;--accent-ink:color-mix(in oklab, var(--accent) 88%, #fff);--on-accent:#1a130b;--accent-soft:color-mix(in oklab, var(--accent) 18%, #0D1424);--green:#73C088;--green-soft:#1B3226;--gold:#F6B73C;--lock:#2C3A56;--shadow:0 4px 18px rgba(0,0,0,.4);}
 a{color:var(--accent)}a:hover{color:var(--gold)}
 button{font-family:'Poppins',sans-serif}
 textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-2px}
 @keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes cineOldGo{0%{transform:translateY(0);filter:brightness(1)}35%{transform:translateY(-12px);filter:brightness(1.15)}70%{transform:translateY(-20px);filter:brightness(2)}92%{opacity:1}100%{transform:translateY(-24px);filter:brightness(5);opacity:0}}
-@keyframes cineNewIn{0%{opacity:0;transform:scale(1.16);filter:brightness(4)}35%{opacity:1}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
-@keyframes cineFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-@keyframes ringPulse{from{transform:scaleX(1);opacity:.85}to{transform:scaleX(1.12);opacity:.4}}
-@keyframes auraGrow{from{opacity:0;transform:scale(.6)}60%{opacity:.9}to{opacity:1;transform:scale(1.25)}}
-@keyframes orbitP{0%{transform:rotate(0deg) translateX(150px);opacity:0}12%{opacity:1}100%{transform:rotate(360deg) translateX(150px);opacity:0}}
-@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.9}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes xpFly{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-64px) scale(1.4)}}
 @keyframes confFall{0%{opacity:1;transform:translateY(-4px) rotate(0deg)}100%{opacity:0;transform:translateY(86px) rotate(520deg)}}
 @keyframes glowPulse{0%,100%{box-shadow:0 0 10px rgba(115,192,136,.25)}50%{box-shadow:0 0 26px rgba(115,192,136,.55)}}
-@keyframes cineFrameIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
-@keyframes runeSpin{from{transform:rotateX(66deg) rotate(0deg)}to{transform:rotateX(66deg) rotate(360deg)}}
-@keyframes runePulse{0%,100%{opacity:.75;filter:brightness(1)}50%{opacity:1;filter:brightness(1.5)}}
-@keyframes flashBang{0%{opacity:0}10%{opacity:1}55%{opacity:1}100%{opacity:0}}
-@keyframes partFloat{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}85%{opacity:.9}100%{transform:translateY(-160px) rotate(230deg);opacity:0}}
-@keyframes beamIn{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
 @keyframes foxBounce{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-10px) scale(1.07)}60%{transform:translateY(0) scale(.97)}80%{transform:translateY(-4px) scale(1.02)}}
 @keyframes foxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-4px) rotate(-2deg)}80%{transform:translateX(4px) rotate(2deg)}}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
+body,button,input,textarea,pre,code{font-variant-ligatures:none}
 textarea,input{caret-color:var(--accent)}
+@keyframes confRain{0%{opacity:0;transform:translateY(-12vh) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(78vh) rotate(760deg)}}
+@keyframes halo{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(246,183,60,.65),0 2px 8px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 9px rgba(246,183,60,0),0 2px 8px rgba(0,0,0,.5)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed!important}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.cta{border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:var(--on-accent);font-weight:800;cursor:pointer;text-decoration:none;transition:filter .15s,transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(255,122,0,.28)}
+.cta:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,122,0,.4);color:var(--on-accent)}
+.cta:active{transform:translateY(1px)}
+.node{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;padding:0;display:grid;place-items:center;font-family:'Baloo 2',cursive;font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);cursor:pointer;transition:transform .15s}
+.node:hover,.node:focus-visible{transform:translate(-50%,-50%) scale(1.18);z-index:4}
+/* éditeur : la couche colorée et la zone de saisie partagent exactement la même typographie */
+.ed{height:230px;min-height:120px;resize:vertical;overflow:hidden;position:relative;display:flex;background:#171210;border-radius:13px}
+.ed:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.ed-ln,.ed-hl,.ed-ta{font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.65;font-variant-ligatures:none;tab-size:4;white-space:pre;letter-spacing:0;margin:0;box-sizing:border-box}
+.ed-ln{flex:none;width:44px;padding:14px 10px 14px 0;background:#120e0c;color:#8a7c6c;text-align:right;user-select:none;overflow:hidden}
+.ed-ln i{display:block;font-style:normal}.ed-ln i.bad{color:#ff9b8d;background:rgba(224,119,106,.22);font-weight:600}
+.ed-hl,.ed-ta{position:absolute;inset:0;width:100%;height:100%;padding:14px 16px 14px 12px;border:none}
+.ed-hl{color:#f0e8dc;overflow:hidden;pointer-events:none}
+.ed-ta{background:transparent;color:transparent;-webkit-text-fill-color:transparent;resize:none;overflow:auto;outline:none!important}
+.ed-ta::selection{background:rgba(255,138,30,.35)}
+.py-com{color:#9c8b78;font-style:italic}.py-str{color:#a8e0a0}.py-num{color:#8fc9f5}.py-kw{color:#ff9d5c}.py-cst{color:#d3a6f5}.py-fn{color:#f6cf7a}
+.code{background:#171210;color:#f0e8dc;border-radius:12px;padding:13px 15px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;overflow-x:auto;margin:0 0 14px;white-space:pre}
+.in-code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--accent-soft);color:var(--accent-ink);padding:.12em .38em;border-radius:6px;overflow-wrap:anywhere}
+.kbd{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;border:1px solid var(--border);background:var(--card2);color:var(--muted)}
+.lecon{position:sticky;top:86px;max-height:calc(100vh - 106px);overflow-y:auto}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 26px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.hd-chips{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:800;margin-left:auto}
+.hd-chips>*{white-space:nowrap}
+.hd-ic{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--border);background:var(--card2);font-size:16px;cursor:pointer}
+.avatar{border-radius:14px;overflow:hidden;aspect-ratio:1/1.08;background:linear-gradient(180deg,#f0e9dd,#dcd2c2)}
+@media(max-width:1149px){.lecon{position:static;max-height:none}.avatar{aspect-ratio:16/11}}
+@media(max-width:700px){
+.hd{flex-wrap:wrap;gap:8px 10px;padding:9px 14px}.hd-chips{order:5;flex-basis:100%;margin:0;font-size:12px;justify-content:space-between}.hd-sp{flex:1}
+.hd{gap:8px 6px}.hd-nom{display:none}.hd-ic{width:40px;height:40px}
+.ed-ln,.ed-hl,.ed-ta{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.conf{display:none!important}}
 </style>
 </helmet>
 
@@ -49,7 +86,7 @@ textarea,input{caret-color:var(--accent)}
 <sc-if value="{{isBooting}}" hint-placeholder-val="{{true}}">
 <div data-screen-label="Chargement" style="min-height:100vh;display:grid;place-items:center">
   <div style="display:flex;flex-direction:column;align-items:center;gap:16px;animation:floaty 2.4s ease-in-out infinite">
-    <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:4px solid var(--accent);box-shadow:var(--shadow)"><img src="assets/fox1.png" alt="RoxPy" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
+    <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:4px solid var(--accent);box-shadow:var(--shadow)"><img src="assets/fox1.webp" alt="RoxPy" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
     <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:28px">RoxPy</div>
     <div style="font-size:13px;color:var(--muted)">Préparation de la forêt…</div>
     <div style="font-size:12px;color:#c0392b;max-width:420px;text-align:center;line-height:1.5">{{bootError}}</div>
@@ -69,9 +106,9 @@ textarea,input{caret-color:var(--accent)}
 
     <sc-if value="{{plIntro}}" hint-placeholder-val="{{true}}">
       <div style="display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center">
-        <div style="width:82px;height:82px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);animation:floaty 2.6s ease-in-out infinite"><img src="assets/fox1.png" alt="Renardeau" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
+        <div style="width:82px;height:82px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);animation:floaty 2.6s ease-in-out infinite"><img src="assets/fox1.webp" alt="Renardeau" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
         <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:24px">Bienvenue dans RoxPy !</div>
-        <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)">Explore 35 zones, du premier print() jusqu'au sommet légendaire. Gagne des badges et fais évoluer ton renard.</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)">Explore 35 zones, du premier print() jusqu'au Sanctuaire RoxPy. Gagne des badges et fais évoluer ton renard.</p>
         <div style="width:100%;text-align:left">
           <label style="font-size:12.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:5px">🦊 Comment s'appelle ton renard ?</label>
           <input value="{{nomInput}}" onInput="{{onNomInput}}" maxlength="16" placeholder="Ex. Roux, Pixel, Nino…" style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:var(--card2);color:var(--text);font-size:14px;font-weight:700;font-family:'Poppins',sans-serif">
@@ -86,7 +123,7 @@ textarea,input{caret-color:var(--accent)}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:2px">
-          <button onClick="{{onPlSkip}}" style="padding:12px;border-radius:13px;border:none;background:var(--accent);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer">🌱 Je débute — commencer à la zone 1</button>
+          <button onClick="{{onPlSkip}}" style="padding:12px;border-radius:13px;border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:var(--on-accent);font-size:14.5px;font-weight:800;cursor:pointer">🌱 Je débute — commencer à la zone 1</button>
           <button onClick="{{onPlStart}}" style="padding:12px;border-radius:13px;border:2px solid var(--border);background:var(--card2);color:var(--text);font-size:14.5px;font-weight:800;cursor:pointer">🎓 J'ai des bases — test de placement</button>
         </div>
       </div>
@@ -105,7 +142,7 @@ textarea,input{caret-color:var(--accent)}
         </sc-for>
       </div>
       <sc-if value="{{plAnswered}}" hint-placeholder-val="{{false}}">
-        <button onClick="{{onPlNext}}" style="margin-top:18px;width:100%;padding:13px;border-radius:13px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:800;cursor:pointer">{{plNextLabel}}</button>
+        <button onClick="{{onPlNext}}" style="margin-top:18px;width:100%;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:var(--on-accent);font-size:15px;font-weight:800;cursor:pointer">{{plNextLabel}}</button>
       </sc-if>
     </sc-if>
 
@@ -114,7 +151,7 @@ textarea,input{caret-color:var(--accent)}
         <div style="font-size:44px">🎯</div>
         <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:24px">{{plScoreText}}</div>
         <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">{{plResultText}}</p>
-        <button onClick="{{onPlFinish}}" style="width:100%;padding:14px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:800;cursor:pointer">🦊 C'est parti !</button>
+        <button onClick="{{onPlFinish}}" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:var(--on-accent);font-size:15px;font-weight:800;cursor:pointer">🦊 C'est parti !</button>
       </div>
     </sc-if>
 
@@ -127,24 +164,24 @@ textarea,input{caret-color:var(--accent)}
 <div>
 
   <!-- Header -->
-  <header style="display:flex;align-items:center;gap:14px;padding:12px 26px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;flex-wrap:wrap">
-    <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{onGoHome}}">
-      <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--accent)"><img src="assets/fox1.png" alt="logo" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%"></div>
-      <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:21px">RoxPy</div>
-    </div>
-    <nav style="display:flex;gap:6px;margin-left:16px">
+  <header class="hd">
+    <button onClick="{{onGoHome}}" aria-label="RoxPy, retour à l'accueil" style="display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:none;padding:0;color:inherit">
+      <span style="width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);box-sizing:border-box"><img src="assets/fox1.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%"></span>
+      <span class="hd-nom" style="font-family:'Baloo 2',cursive;font-weight:800;font-size:22px">Rox<span style="color:var(--accent)">Py</span></span>
+    </button>
+    <nav style="display:flex;gap:6px">
       <button onClick="{{onGoHome}}" style="{{navMondeStyle}}">🗺️ Monde</button>
-      <button onClick="{{onGoSac}}" style="{{navSacStyle}}">🎒 Sac</button>
+      <button onClick="{{onGoSac}}" style="{{navSacStyle}}">🎒 Sac{{sacBadge}}</button>
     </nav>
-    <div style="flex:1"></div>
-    <div style="display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:800">
-      <span title="Jours d'affilée" style="background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:99px">🔥 {{streak}} j</span>
+    <div class="hd-chips">
+      <span title="Jours d'affilée" style="background:var(--accent-soft);color:var(--accent-ink);padding:6px 12px;border-radius:99px">🔥 {{streak}} j</span>
       <span style="background:var(--green-soft);color:var(--green);padding:6px 12px;border-radius:99px">⭐ {{xp}} XP</span>
       <span style="background:var(--card2);border:1px solid var(--border);padding:6px 12px;border-radius:99px">Niv. {{niveau}}</span>
-      <span title="Python dans le navigateur" style="{{pyChipStyle}}">{{pyStatusText}}</span>
+      <button onClick="{{onPyRetry}}" title="{{pyTitle}}" aria-live="polite" style="{{pyChipStyle}}">{{pyStatusText}}</button>
     </div>
-    <button onClick="{{onToggleSound}}" title="Activer / couper les sons" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card2);font-size:16px;cursor:pointer">{{soundIcon}}</button>
-    <button onClick="{{onToggleTheme}}" title="Basculer clair / sombre" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card2);font-size:17px;cursor:pointer">{{themeIcon}}</button>
+    <span class="hd-sp"></span>
+    <button class="hd-ic" onClick="{{onToggleSound}}" title="Activer / couper les sons" aria-label="Activer ou couper les sons">{{soundIcon}}</button>
+    <button class="hd-ic" onClick="{{onToggleTheme}}" title="Basculer clair / sombre" aria-label="Basculer entre thème clair et sombre">{{themeIcon}}</button>
   </header>
 
   <!-- ─────────── ACCUEIL : MONDE ─────────── -->
@@ -155,12 +192,12 @@ textarea,input{caret-color:var(--accent)}
     <div style="{{colLeftStyle}}">
       <section style="background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:14px">
         <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Avatar</div>
-        <div style="border-radius:14px;overflow:hidden;aspect-ratio:1/1.08;background:linear-gradient(180deg,#f0e9dd,#dcd2c2)">
-          <img ref="{{avatarImgRef}}" src="assets/fox1.png" alt="Ton avatar" style="width:100%;height:100%;object-fit:cover;object-position:50% 0%;animation:breathe 3.8s ease-in-out infinite;transform-origin:50% 100%">
+        <div class="avatar">
+          <img ref="{{avatarImgRef}}" src="assets/fox1.webp" alt="Ton avatar" style="width:100%;height:100%;object-fit:cover;object-position:50% 0%;animation:breathe 3.8s ease-in-out infinite;transform-origin:50% 100%">
         </div>
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px">
           <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:18px">{{nomAffiche}}</div>
-          <div style="font-size:12px;font-weight:800;color:var(--accent)">{{stadeNom}}</div>
+          <div style="font-size:12px;font-weight:800;color:var(--accent-ink)">{{stadeNom}}</div>
         </div>
         <sc-if value="{{canReplay}}" hint-placeholder-val="{{false}}">
           <button onClick="{{onReplay}}" style="margin-top:9px;width:100%;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:12px;font-weight:800;cursor:pointer" style-hover="border-color:var(--accent);color:var(--accent)">✨ Revoir l'évolution</button>
@@ -180,7 +217,7 @@ textarea,input{caret-color:var(--accent)}
         </div>
       </section>
 
-      <section style="background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:14px">
+      <section id="missions" class="card" style="padding:14px">
         <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">🎯 Missions du jour</div>
         <sc-for list="{{missionsList}}" as="m" hint-placeholder-count="3">
           <div style="margin-bottom:11px">
@@ -198,18 +235,18 @@ textarea,input{caret-color:var(--accent)}
         <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Évolution</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
           <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
-            <div style="{{evo1Style}}"><img src="assets/fox1.png" alt="Renardeau" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
-            <span style="font-size:9px;font-weight:800;color:var(--muted)">Renardeau</span>
+            <div style="{{evo1Style}}"><img src="assets/fox1.webp" alt="Renardeau" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
+            <span style="font-size:11px;font-weight:800;color:var(--muted)">Renardeau</span>
           </div>
           <span style="color:var(--muted);font-size:12px">→</span>
           <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
-            <div style="{{evo2Style}}"><img src="assets/fox2.png" alt="Renard" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%"></div>
-            <span style="font-size:9px;font-weight:800;color:var(--muted)">Renard</span>
+            <div style="{{evo2Style}}"><img src="assets/fox2.webp" alt="Renard" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%"></div>
+            <span style="font-size:11px;font-weight:800;color:var(--muted)">Renard</span>
           </div>
           <span style="color:var(--muted);font-size:12px">→</span>
           <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
-            <div style="{{evo3Style}}"><img src="assets/fox3.png" alt="Renard argenté" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%"></div>
-            <span style="font-size:9px;font-weight:800;color:var(--muted)">Argenté</span>
+            <div style="{{evo3Style}}"><img src="assets/fox3.webp" alt="Renard argenté" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%"></div>
+            <span style="font-size:11px;font-weight:800;color:var(--muted)">Argenté</span>
           </div>
         </div>
         <div style="margin-top:12px">
@@ -238,21 +275,33 @@ textarea,input{caret-color:var(--accent)}
 
     <!-- Colonne principale : monde jouable + terminal -->
     <div style="{{colMainStyle}}">
-      <section style="background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
-          <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)">Le monde de RoxPy</div>
-          <div style="font-size:12px;font-weight:800;color:var(--muted)">{{zonesFinies}} / 35 zones · {{regionActuelle}}</div>
+      <section style="{{heroStyle}}">
+        <div style="flex:1;min-width:220px">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F6B73C">{{heroSur}}</div>
+          <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:27px;line-height:1.15;margin:3px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.6)">{{heroTitre}}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#e4eaf4">
+            <sc-for list="{{heroPas}}" as="p" hint-placeholder-count="4"><span title="{{p.nom}}" style="{{p.style}}">{{p.face}}</span></sc-for>
+            <span style="margin-left:3px">{{heroTexte}}</span>
+          </div>
         </div>
-        <a href="RoxPy Carte du Monde.dc.html" style="position:relative;display:block;border-radius:14px;overflow:hidden;text-decoration:none;aspect-ratio:1428/842;background:linear-gradient(160deg,#1b2947,#0f1a30)">
-          <img src="assets/maps/world-map.png" alt="Carte du monde RoxPy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+        <button class="cta" onClick="{{onHero}}" style="padding:15px 26px;border-radius:15px;font-size:16px;white-space:nowrap">{{heroBtn}}</button>
+      </section>
+
+      <section class="card" style="padding:14px 16px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px">
+          <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)">Le monde de RoxPy</div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted)">{{zonesFinies}} / 35 badges</div>
+        </div>
+        <div style="position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1428/840;background:linear-gradient(160deg,#1b2947,#0f1a30);container-type:inline-size">
+          <a href="RoxPy Carte du Monde.dc.html" aria-label="Ouvrir la carte du monde" style="position:absolute;inset:0"><img src="assets/maps/world-map.webp" alt="Carte du monde RoxPy" style="width:100%;height:100%;object-fit:cover;display:block"></a>
           <sc-for list="{{mondeNodes}}" as="n" hint-placeholder-count="15">
-            <div style="position:absolute;left:{{n.xPct}};top:{{n.yPct}};transform:translate(-50%,-50%);width:{{n.size}};height:{{n.size}};border-radius:50%;background:{{n.bg}};border:2px solid {{n.border}};box-shadow:0 0 0 3px rgba(10,16,32,.5),0 2px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff">{{n.id}}</div>
+            <button class="node" onClick="{{n.onClick}}" title="{{n.titre}}" aria-label="{{n.titre}}" tabIndex="{{n.tab}}" style="{{n.style}}">{{n.face}}</button>
           </sc-for>
-        </a>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px;font-weight:800;color:var(--muted)">
-          <a href="RoxPy Carte du Monde.dc.html" style="text-decoration:none;background:linear-gradient(135deg,#FF7A00,#F6B73C);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800">🗺️ Carte du monde</a>
-          <a href="RoxPy Monde 2.5D.dc.html" style="text-decoration:none;background:var(--accent);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800">🌄 Monde vivant</a>
-          <span>Clique sur la carte pour explorer une zone</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--muted)">
+          <a href="RoxPy Carte du Monde.dc.html" style="text-decoration:none;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 15px;border-radius:99px;font-weight:800" style-hover="border-color:var(--accent);color:var(--accent-ink)">🗺️ Carte du monde</a>
+          <a href="RoxPy Monde 2.5D.dc.html" style="text-decoration:none;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 15px;border-radius:99px;font-weight:800" style-hover="border-color:var(--accent);color:var(--accent-ink)">🌄 Monde vivant</a>
+          <span>{{mapAide}}</span>
         </div>
       </section>
 
@@ -261,19 +310,19 @@ textarea,input{caret-color:var(--accent)}
           <div style="display:flex;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#e0776a"></span><span style="width:10px;height:10px;border-radius:50%;background:#e2b768"></span><span style="width:10px;height:10px;border-radius:50%;background:#8fd3a8"></span></div>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c8b78">terrain d'entraînement — python libre</span>
         </div>
-        <div style="padding:12px 15px;max-height:190px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65">
+        <div ref="{{replRef}}" style="padding:12px 15px;min-height:84px;max-height:230px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65">
           <div style="color:#9c8b78"># Tape n'importe quelle commande Python et appuie sur Entrée</div>
           <sc-for list="{{replLines}}" as="l" hint-placeholder-count="0">
             <div style="{{l.style}}">{{l.text}}</div>
           </sc-for>
           <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
             <span style="color:#8fd3a8;font-weight:600">&gt;&gt;&gt;</span>
-            <input value="{{replIn}}" onChange="{{onReplChange}}" onKeyDown="{{onReplKey}}" placeholder="{{replPlaceholder}}" spellCheck="{{false}}" style="flex:1;background:transparent;border:none;outline:none;color:#f0e8dc;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:4px 0">
+            <input value="{{replIn}}" onChange="{{onReplChange}}" onKeyDown="{{onReplKey}}" placeholder="{{replPlaceholder}}" spellCheck="{{false}}" aria-label="Commande Python" autoCapitalize="off" autoCorrect="off" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#f0e8dc;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:4px 0">
           </div>
         </div>
       </section>
     </div>
-    <div style="grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;box-shadow:var(--shadow)">🍃 <span>{{motivText}}</span><span style="margin-left:auto;opacity:.5">🐾</span></div>
+    <div style="order:4;grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;box-shadow:var(--shadow)">🍃 <span>{{motivText}}</span><span style="margin-left:auto;opacity:.5">🐾</span></div>
   </main>
   </sc-if>
 
@@ -293,6 +342,16 @@ textarea,input{caret-color:var(--accent)}
     </section>
 
     <section style="background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px">
+      <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">Coffres de région</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px">
+        <sc-for list="{{coffres}}" as="c" hint-placeholder-count="5">
+          <div style="{{c.style}}">
+            <div style="position:relative;font-family:'Baloo 2',cursive;font-weight:800;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.7)">{{c.nom}}</div>
+            <div style="position:relative;font-size:12px;font-weight:700;margin:2px 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.8)">{{c.etat}}</div>
+            <button onClick="{{c.onClick}}" disabled="{{c.off}}" style="{{c.btn}}">{{c.label}}</button>
+          </div>
+        </sc-for>
+      </div>
       <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">Objets</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
         <sc-for list="{{itemsList}}" as="it" hint-placeholder-count="5">
@@ -326,28 +385,27 @@ textarea,input{caret-color:var(--accent)}
   <sc-if value="{{isZone}}" hint-placeholder-val="{{false}}">
   <main data-screen-label="Zone" style="max-width:1480px;margin:0 auto;padding:18px 26px;box-sizing:border-box;animation:fadeUp .35s ease">
     <div style="{{zBannerStyle}}">
-      <button onClick="{{onGoHome}}" style="padding:9px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,26,.45);color:#fff;font-size:13px;font-weight:800;cursor:pointer">← Carte</button>
-      <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:22px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)">{{zIcone}} Zone {{zId}} · {{zTitre}}</div>
+      <button onClick="{{onGoHome}}" style="padding:11px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,26,.45);color:#fff;font-size:13px;font-weight:800;cursor:pointer">← Carte</button>
+      <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:26px;line-height:1.15;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.75)"><span style="display:block;font-family:'Poppins',sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F6B73C">{{zRegionNom}} · Zone {{zId}}</span>{{zIcone}} {{zTitre}}</div>
       <span style="{{zBadgeChipStyle}}">{{zBadgeChipText}}</span>
       <div style="flex:1"></div>
-      <span style="font-size:12.5px;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.55)">{{zRegionNom}}</span>
       <span style="font-size:12.5px;font-weight:800;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.55)">{{zProgres}}</span>
     </div>
 
     <div style="{{zoneGridStyle}}">
 
       <!-- Leçon -->
-      <section style="background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px">
+      <section class="card lecon" style="padding:20px 22px">
         <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">📖 La leçon</div>
         <sc-for list="{{leconBlocs}}" as="b" hint-placeholder-count="4">
           <sc-if value="{{b.isCode}}" hint-placeholder-val="{{false}}">
-            <pre style="background:#171210;color:#f0c89a;border-radius:12px;padding:13px 15px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:0 0 12px;white-space:pre-wrap">{{b.text}}</pre>
+            <pre class="code" ref="{{b.ref}}"></pre>
           </sc-if>
           <sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}">
-            <p style="margin:0 0 12px;font-size:14.5px;line-height:1.65">{{b.text}}</p>
+            <p ref="{{b.ref}}" style="margin:0 0 12px;font-size:15px;line-height:1.7"></p>
           </sc-if>
         </sc-for>
-        <div style="margin-top:6px;padding:11px 13px;background:var(--accent-soft);border-radius:12px;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.5">🦊 « Exécuter » pour tester librement, « Valider » quand tu es prêt·e. Tab complète tes mots comme dans un vrai IDE.</div>
+        <div style="margin-top:6px;padding:11px 13px;background:var(--accent-soft);border-radius:12px;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.5">🦊 <strong>Exécuter</strong> pour tester librement, <strong>Valider</strong> quand tu es prêt·e. <span class="kbd">Tab</span> complète tes mots, <span class="kbd">Ctrl</span> + <span class="kbd">Entrée</span> exécute.</div>
       </section>
 
       <!-- Exercices -->
@@ -363,22 +421,25 @@ textarea,input{caret-color:var(--accent)}
         <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
             <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:18px">{{exTitre}}</div>
-            <span style="font-size:11.5px;font-weight:900;color:var(--gold)">{{exXpLabel}}</span>
+            <span style="font-size:12px;font-weight:800;color:var(--accent-ink)">{{exXpLabel}}</span>
             <sc-if value="{{exDone}}" hint-placeholder-val="{{false}}">
               <span style="font-size:11.5px;font-weight:900;color:var(--green)">✓ réussi</span>
             </sc-if>
-            <div title="Ton compagnon réagit à ton code" style="{{foxMoodStyle}}"><img ref="{{avatarImgRef}}" src="assets/fox1.png" alt="compagnon" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
+            <div title="Ton compagnon réagit à ton code" style="{{foxMoodStyle}}"><img ref="{{avatarImgRef}}" src="assets/fox1.webp" alt="compagnon" style="width:100%;height:100%;object-fit:cover;object-position:50% 14%"></div>
           </div>
-          <p style="margin:0 0 14px;font-size:14.5px;line-height:1.6;white-space:pre-line">{{exPrompt}}</p>
+          <p ref="{{promptRef}}" style="margin:0 0 14px;font-size:15px;line-height:1.65;white-space:pre-line"></p>
 
-          <div style="position:relative;display:flex;background:#171210;border-radius:13px;overflow:hidden">
-            <div ref="{{gutterRef}}" style="flex:none;width:42px;padding:14px 8px 14px 0;background:#120e0c;color:#6b5f52;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;text-align:right;user-select:none;overflow:hidden;white-space:pre">{{lineNumbers}}</div>
-            <textarea value="{{editorValue}}" onChange="{{onEditorChange}}" onKeyDown="{{onEditorKey}}" onScroll="{{onEditorScroll}}" spellCheck="{{false}}" style="flex:1;box-sizing:border-box;height:210px;background:transparent;color:#f0e8dc;border:none;padding:14px 16px 14px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;resize:vertical;tab-size:4"></textarea>
+          <div class="ed">
+            <div class="ed-ln" ref="{{gutterRef}}" aria-hidden="true"></div>
+            <div style="position:relative;flex:1;min-width:0">
+              <pre class="ed-hl" ref="{{hlRef}}" aria-hidden="true"></pre>
+              <textarea class="ed-ta" ref="{{taRef}}" wrap="off" aria-label="Éditeur de code Python" value="{{editorValue}}" onChange="{{onEditorChange}}" onKeyDown="{{onEditorKey}}" onScroll="{{onEditorScroll}}" onBlur="{{onEditorBlur}}" spellCheck="{{false}}" autoCapitalize="off" autoCorrect="off" autoComplete="off"></textarea>
+            </div>
           </div>
 
           <sc-if value="{{acVisible}}" hint-placeholder-val="{{false}}">
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px">
-              <span style="font-size:11px;font-weight:900;color:var(--muted)">⇥ Tab · ◂ ▸ :</span>
+              <span class="kbd">Tab</span>
               <sc-for list="{{acList}}" as="s" hint-placeholder-count="0">
                 <button onClick="{{s.onClick}}" style="{{s.style}}">{{s.text}}</button>
               </sc-for>
@@ -396,8 +457,8 @@ textarea,input{caret-color:var(--accent)}
           </div>
 
           <sc-if value="{{exSuccess}}" hint-placeholder-val="{{false}}">
-            <div style="position:relative;margin-top:12px;padding:13px 16px;background:var(--green-soft);border:1px solid var(--green);border-radius:12px;font-size:14px;font-weight:800;color:var(--green);animation:popIn .4s ease,glowPulse 1.6s ease-in-out 2;overflow:visible">
-              🎉 Test réussi ! — étape suivante dans un instant…
+            <div role="status" style="position:relative;margin-top:12px;padding:13px 16px;background:var(--green-soft);border:1px solid var(--green);border-radius:12px;font-size:14px;font-weight:800;color:var(--green);animation:popIn .4s ease,glowPulse 1.6s ease-in-out 2;overflow:visible">
+              🎉 Test réussi ! Étape suivante dans un instant…
               <span style="position:absolute;right:16px;top:-8px;font-size:16px;font-weight:900;color:var(--gold);text-shadow:0 1px 8px rgba(246,183,60,.6);animation:xpFly 1.6s ease-out .15s forwards;opacity:0">{{exXpLabel}} ⭐</span>
               <span style="position:absolute;left:6%;top:0;width:7px;height:7px;border-radius:2px;background:#FF7A00;animation:confFall 1s ease-in .05s forwards"></span>
               <span style="position:absolute;left:18%;top:0;width:6px;height:6px;border-radius:50%;background:#F6B73C;animation:confFall 1.25s ease-in .18s forwards"></span>
@@ -410,7 +471,7 @@ textarea,input{caret-color:var(--accent)}
             </div>
           </sc-if>
           <sc-if value="{{runErr}}" hint-placeholder-val="{{false}}">
-            <div style="margin-top:12px;padding:12px 15px;background:color-mix(in oklab, #e0776a 12%, var(--card));border:1px solid #e0776a;border-radius:12px;font-size:13px;font-weight:700;color:#c85548;line-height:1.5;white-space:pre-wrap">{{runErrText}}</div>
+            <div style="margin-top:12px;padding:12px 15px;background:color-mix(in oklab, #e0776a 12%, var(--card));border:1px solid #e0776a;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--text);line-height:1.55;white-space:pre-wrap" role="status">🦊 {{runErrText}}</div>
           </sc-if>
 
           <div style="margin-top:12px;background:#171210;border-radius:13px;padding:12px 15px;min-height:56px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65">
@@ -419,7 +480,7 @@ textarea,input{caret-color:var(--accent)}
               <div style="{{l.style}}">{{l.text}}</div>
             </sc-for>
             <sc-if value="{{outEmpty}}" hint-placeholder-val="{{true}}">
-              <div style="color:#6b5e50">— exécute ton code pour voir le résultat —</div>
+              <div style="color:#9c8b78">— exécute ton code pour voir le résultat —</div>
             </sc-if>
           </div>
 
@@ -430,7 +491,7 @@ textarea,input{caret-color:var(--accent)}
           <sc-if value="{{solShown}}" hint-placeholder-val="{{false}}">
             <div style="margin-top:12px">
               <div style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Solution</div>
-              <pre style="background:#171210;color:#a8e8bc;border-radius:12px;padding:13px 15px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:0;white-space:pre-wrap">{{solutionText}}</pre>
+              <pre class="code" ref="{{solRef}}" style="margin:0"></pre>
               <sc-if value="{{hasSolExplain}}" hint-placeholder-val="{{false}}">
                 <div style="margin-top:10px;background:var(--accent-soft);border-radius:11px;padding:11px 14px;font-size:12.5px;line-height:1.55;color:var(--text)"><strong>💡 Explication :</strong> {{solExplain}}</div>
               </sc-if>
@@ -455,7 +516,7 @@ textarea,input{caret-color:var(--accent)}
               </sc-for>
             </div>
             <sc-if value="{{quizAnswered}}" hint-placeholder-val="{{false}}">
-              <button onClick="{{onQuizNext}}" style="margin-top:16px;padding:12px 22px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:800;cursor:pointer">{{quizNextLabel}}</button>
+              <button onClick="{{onQuizNext}}" style="margin-top:16px;padding:12px 22px;border-radius:12px;border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:var(--on-accent);font-size:14px;font-weight:800;cursor:pointer">{{quizNextLabel}}</button>
             </sc-if>
           </sc-if>
           <sc-if value="{{quizFinished}}" hint-placeholder-val="{{false}}">
@@ -483,9 +544,9 @@ textarea,input{caret-color:var(--accent)}
     <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:44px;color:#fff">🦊 RoxPy</div>
     <div style="font-size:15px;font-weight:700;color:#F6B73C;letter-spacing:.08em;text-transform:uppercase">Une aventure Python</div>
     <div style="display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:10px 0">
-      <img src="assets/fox1.png" alt="Renardeau" style="width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:3px solid rgba(246,183,60,.5)"></img>
-      <img src="assets/fox2.png" alt="Renard" style="width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:3px solid rgba(246,183,60,.7)"></img>
-      <img src="assets/fox3.png" alt="Renard argenté" style="width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:3px solid #F6B73C;box-shadow:0 0 34px rgba(246,183,60,.45)"></img>
+      <img src="assets/fox1.webp" alt="Renardeau" style="width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:3px solid rgba(246,183,60,.5)"></img>
+      <img src="assets/fox2.webp" alt="Renard" style="width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:3px solid rgba(246,183,60,.7)"></img>
+      <img src="assets/fox3.webp" alt="Renard argenté" style="width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:3px solid #F6B73C;box-shadow:0 0 34px rgba(246,183,60,.45)"></img>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;color:#c9d4e4;font-size:14.5px;line-height:1.6">
       <div><span style="color:#8fa2bd;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:block">Histoire, niveaux &amp; pédagogie</span>Amélie</div>
@@ -505,63 +566,31 @@ textarea,input{caret-color:var(--accent)}
   <sc-if value="{{videoCanSkip}}" hint-placeholder-val="{{false}}">
     <button onClick="{{onVideoSkip}}" style="position:absolute;bottom:26px;right:26px;padding:12px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:14px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;backdrop-filter:blur(6px)" style-hover="background:rgba(0,0,0,.8)">Passer ⏭</button>
   </sc-if>
+  <sc-if value="{{videoMuet}}" hint-placeholder-val="{{false}}">
+    <button onClick="{{onVideoSon}}" style="position:absolute;top:22px;right:26px;padding:12px 20px;border-radius:99px;border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:#1a130b;font-size:14px;font-weight:800;cursor:pointer">🔊 Activer le son</button>
+  </sc-if>
   <div style="position:absolute;bottom:30px;left:26px;color:rgba(255,255,255,.7);font-size:13px;font-weight:700;font-family:'Poppins',sans-serif">{{videoCount}}</div>
 </div>
 </sc-if>
 
-<!-- ═══════════ CINÉMATIQUE D'ÉVOLUTION ═══════════ -->
-<sc-if value="{{cineOn}}" hint-placeholder-val="{{false}}">
-<div data-screen-label="Cinématique d'évolution" style="position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:{{cineBg}}">
-  <sc-if value="{{cineNight}}" hint-placeholder-val="{{false}}">
-    <div style="position:absolute;top:52px;right:90px;width:74px;height:74px;border-radius:50%;background:#f2eee6;box-shadow:0 0 70px 24px rgba(242,238,230,.35)"></div>
-    <span style="position:absolute;top:80px;left:14%;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.2s ease-in-out infinite"></span>
-    <span style="position:absolute;top:30%;left:26%;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 1.8s ease-in-out .4s infinite"></span>
-    <span style="position:absolute;top:18%;right:30%;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.6s ease-in-out .8s infinite"></span>
-    <span style="position:absolute;bottom:26%;left:18%;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 2s ease-in-out 1.1s infinite"></span>
-    <span style="position:absolute;bottom:20%;right:16%;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out .2s infinite"></span>
-  </sc-if>
-
-  <sc-if value="{{cinePlaying}}" hint-placeholder-val="{{true}}">
-    <img ref="{{cineBgRef}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(1.15);animation:cineFrameIn 1.6s ease both"></img>
-    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 58%, transparent 26%, rgba(5,8,16,.78) 100%)"></div>
-
-    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px">
-      <div style="position:relative;width:min(480px,88vw);height:min(400px,54vh);display:flex;align-items:flex-end;justify-content:center">
-        <div style="{{cineBeamStyle}}"></div>
-        <div style="{{cineAuraStyle}}"></div>
-        <div style="{{cineRuneStyle}}"></div>
-        <div style="{{cineRune2Style}}"></div>
-        <img ref="{{cineFoxRef}}" alt="évolution" style="{{cineFoxStyle}}"></img>
-        <sc-for list="{{cineParts}}" as="p" hint-placeholder-count="10"><span style="{{p.style}}">{{p.ch}}</span></sc-for>
-      </div>
-      <sc-if value="{{cineTitleOn}}" hint-placeholder-val="{{false}}">
-        <div style="text-align:center;animation:fadeUp .7s ease both">
-          <div style="font-size:13px;font-weight:900;letter-spacing:.34em;color:rgba(255,255,255,.88)">{{cineSur}}</div>
-          <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:46px;line-height:1.15;color:{{cineColor}};text-shadow:0 0 34px {{cineGlow}}">{{cineTitle}}</div>
-        </div>
-      </sc-if>
-      <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:20px;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7);text-align:center;max-width:560px;min-height:28px">{{cineCaption}}</div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <sc-for list="{{cineDots}}" as="d" hint-placeholder-count="6"><span style="{{d.style}}"></span></sc-for>
-      </div>
-      <button onClick="{{onCineSkip}}" style="padding:9px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:12.5px;font-weight:800;cursor:pointer">Passer ⏭</button>
+<!-- ═══════════ FENÊTRE DU JEU (badge, avertissement, confirmation) ═══════════ -->
+<sc-if value="{{modalOn}}" hint-placeholder-val="{{false}}">
+<div onClick="{{onModalNon}}" style="position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:rgba(8,12,24,.72);backdrop-filter:blur(5px);overflow:hidden;animation:fadeUp .2s ease">
+  <sc-for list="{{modalConf}}" as="c" hint-placeholder-count="0"><span class="conf" style="{{c.style}}"></span></sc-for>
+  <div role="dialog" aria-modal="true" aria-label="{{mTitre}}" onClick="{{stopProp}}" style="position:relative;width:400px;max-width:100%;box-sizing:border-box;background:linear-gradient(180deg,#18233d,#0d1424);border:1px solid rgba(246,183,60,.45);border-radius:24px;padding:28px 26px 24px;text-align:center;color:#fff;box-shadow:0 24px 70px rgba(0,0,0,.6);animation:popIn .35s cubic-bezier(.2,1.4,.4,1)">
+    <div style="position:relative;width:104px;height:104px;margin:0 auto 14px;display:grid;place-items:center">
+      <sc-if value="{{mFete}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:-34px;border-radius:50%;background:repeating-conic-gradient(rgba(246,183,60,.28) 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 34%,transparent 70%);mask:radial-gradient(circle,#000 34%,transparent 70%);animation:halo 14s linear infinite"></div></sc-if>
+      <div style="position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.28),transparent 55%),linear-gradient(180deg,#26365a,#141d33);border:4px solid {{mCouleur}};box-shadow:0 0 34px {{mGlow}}">{{mIcone}}</div>
     </div>
-    <div style="{{cineFlashStyle}}"></div>
-  </sc-if>
-
-  <sc-if value="{{cineEnded}}" hint-placeholder-val="{{false}}">
-    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px;animation:popIn .6s ease">
-      <div style="position:relative;width:320px;height:320px;display:grid;place-items:center">
-        <div style="position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(circle, {{cineGlow}}, transparent 68%);animation:auraGrow 1.4s ease forwards"></div>
-        <div style="position:relative;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid {{cineColor}};box-shadow:0 0 80px {{cineGlow}};background:radial-gradient(circle at 50% 62%, #1c2742, #0b0f1c);display:grid;place-items:center">
-          <img ref="{{cineNewRef}}" alt="après" style="width:100%;height:100%;object-fit:cover;object-position:50% 0%">
-        </div>
-      </div>
-      <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:26px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)">✨ Ton avatar a évolué !</div>
-      <div style="font-size:15px;font-weight:800;color:{{cineColor}}">{{cineStageName}}</div>
-      <button onClick="{{onCineClose}}" style="margin-top:14px;padding:12px 30px;border-radius:99px;border:none;background:{{cineColor}};color:#1a130b;font-size:15px;font-weight:900;cursor:pointer;transition:all .15s" style-hover="filter:brightness(1.12);transform:scale(1.04)">Continuer</button>
+    <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F6B73C">{{mSur}}</div>
+    <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:27px;line-height:1.2;margin:2px 0 8px">{{mTitre}}</div>
+    <div style="font-size:14px;font-weight:600;line-height:1.55;color:#c3cfe2">{{mTexte}}</div>
+    <sc-if value="{{mFox}}" hint-placeholder-val="{{false}}"><img ref="{{mFoxRef}}" alt="" style="height:110px;margin-top:14px;animation:foxBounce 1.1s ease 2"></sc-if>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-top:18px">
+      <button ref="{{mOkRef}}" onClick="{{onModalOk}}" style="{{mOkStyle}}">{{mOk}}</button>
+      <sc-if value="{{mNonOn}}" hint-placeholder-val="{{false}}"><button onClick="{{onModalNon}}" style="padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#d7dfec;font-size:14px;font-weight:700;cursor:pointer" style-hover="background:rgba(255,255,255,.08)">{{mNon}}</button></sc-if>
     </div>
-  </sc-if>
+  </div>
 </div>
 </sc-if>
 
@@ -579,65 +608,167 @@ class Component extends DCLogic {
     pl: { mode: 'intro', idx: 0, sel: -1, answered: false, score: 0 },
     repl: [], replIn: '',
     pyStatus: 'chargement',
-    cine: null,
     acList: [],
+    modal: null, // fenêtre du jeu : badge gagné, avertissement, confirmation
   };
-
-  // ═══════ constantes du monde ═══════
-  W = 2000; H = 1560; VW = 1040; VH = 580;
 
   get PY_WORDS() {
     return ['print','range','len','input','int','float','str','list','dict','set','tuple','sorted','sum','min','max','abs','round','enumerate','zip','map','filter','lambda','import','from','return','yield','def','class','for','while','if','elif','else','try','except','finally','with','open','True','False','None','and','or','not','in','is','append','remove','insert','pop','split','join','replace','strip','upper','lower','capitalize','title','startswith','endswith','find','count','items','keys','values','get','add','update','random','randint','choice','sample','shuffle','seed','math','sqrt','floor','ceil','factorial','gcd','pi','json','dumps','loads','datetime','date','timedelta','strftime','weekday','findall','sub','match','readlines','read','write','global','continue','break','pass','super','self','isinstance','issubclass','ord','chr','next','reversed','type'];
   }
 
+  // Exécution du code des joueurs. sys.monitoring vérifie l'heure à chaque tour de boucle :
+  // un « while True » est arrêté au bout de quelques secondes au lieu de geler l'onglet.
   get PY_SETUP() {
-    return [
-      "import io, sys",
-      "_repl_ns = {}",
-      "def _pr_run(code, test):",
-      "    ns = {}",
-      "    buf = io.StringIO()",
-      "    old = sys.stdout",
-      "    sys.stdout = buf",
-      "    try:",
-      "        try:",
-      "            exec(code, ns)",
-      "        except Exception as e:",
-      "            return {'ok': False, 'out': buf.getvalue(), 'err': type(e).__name__ + ' : ' + str(e), 'kind': 'run'}",
-      "        out = buf.getvalue()",
-      "        ns['_out'] = out",
-      "        if test:",
-      "            try:",
-      "                exec(test, ns)",
-      "            except AssertionError as e:",
-      "                return {'ok': False, 'out': out, 'err': str(e) if str(e) else 'Le test a échoué.', 'kind': 'test'}",
-      "            except Exception as e:",
-      "                return {'ok': False, 'out': out, 'err': type(e).__name__ + ' : ' + str(e), 'kind': 'test'}",
-      "        return {'ok': True, 'out': out, 'err': '', 'kind': ''}",
-      "    finally:",
-      "        sys.stdout = old",
-      "",
-      "def _pr_repl(line):",
-      "    global _repl_ns",
-      "    buf = io.StringIO()",
-      "    old = sys.stdout",
-      "    sys.stdout = buf",
-      "    try:",
-      "        try:",
-      "            result = eval(line, _repl_ns)",
-      "            if result is not None:",
-      "                print(repr(result))",
-      "        except SyntaxError:",
-      "            try:",
-      "                exec(line, _repl_ns)",
-      "            except Exception as e:",
-      "                print(type(e).__name__ + ' : ' + str(e))",
-      "        except Exception as e:",
-      "            print(type(e).__name__ + ' : ' + str(e))",
-      "        return buf.getvalue()",
-      "    finally:",
-      "        sys.stdout = old",
-    ].join("\n");
+    return String.raw`
+import io, sys, time, builtins, traceback
+_FICHIER = '<roxpy>'
+_DUREE_MAX = 4.0
+_SORTIE_MAX = 12000
+_repl_ns = {}
+
+class _Stop(BaseException):
+    pass
+
+class _Sortie(io.StringIO):
+    def write(self, t):
+        if self.tell() < _SORTIE_MAX:
+            super().write(t[:_SORTIE_MAX])
+            if self.tell() >= _SORTIE_MAX:
+                super().write('\n… (affichage coupé : trop de texte)\n')
+        return len(t)
+
+_fin = [0.0]
+_mon = getattr(sys, 'monitoring', None)
+if _mon:
+    def _garde(code, *a):
+        if code.co_filename != _FICHIER:
+            return _mon.DISABLE
+        if time.monotonic() > _fin[0]:
+            raise _Stop()
+    _mon.use_tool_id(2, 'roxpy')
+    _ev = _mon.events.JUMP | _mon.events.BRANCH | _mon.events.PY_START
+    for _e in (_mon.events.JUMP, _mon.events.BRANCH, _mon.events.PY_START):
+        _mon.register_callback(2, _e, _garde)
+
+def _input(question=''):
+    from js import prompt
+    t0 = time.monotonic()
+    rep = prompt(str(question) or 'input()')
+    _fin[0] += time.monotonic() - t0
+    if rep is None:
+        raise KeyboardInterrupt('saisie annulée')
+    print(str(question) + str(rep))
+    return str(rep)
+builtins.input = _input
+
+def _exec(code, ns):
+    c = compile(code, _FICHIER, 'exec')
+    _fin[0] = time.monotonic() + _DUREE_MAX
+    if _mon:
+        _mon.set_events(2, _ev)
+    try:
+        exec(c, ns)
+    finally:
+        if _mon:
+            _mon.set_events(2, 0)
+
+def _erreur(e):
+    if isinstance(e, _Stop):
+        return {'type': 'Boucle', 'err': '', 'ligne': 0}
+    ligne = 0
+    if isinstance(e, SyntaxError):
+        ligne = e.lineno or 0
+    else:
+        for f in traceback.extract_tb(e.__traceback__):
+            if f.filename == _FICHIER:
+                ligne = f.lineno or 0
+    msg = e.msg if isinstance(e, SyntaxError) else str(e)
+    return {'type': type(e).__name__, 'err': str(msg), 'ligne': ligne}
+
+def _pr_run(code, test):
+    ns = {'__name__': '__main__'}
+    buf = _Sortie()
+    old = sys.stdout
+    sys.stdout = buf
+    try:
+        try:
+            _exec(code, ns)
+        except SystemExit:
+            pass
+        except BaseException as e:
+            return dict(_erreur(e), ok=False, out=buf.getvalue(), kind='run')
+        out = buf.getvalue()
+        ns['_out'] = out
+        if test:
+            try:
+                _exec(test, ns)
+            except AssertionError as e:
+                return {'ok': False, 'out': out, 'type': '', 'ligne': 0, 'err': str(e) or 'Le test a échoué.', 'kind': 'test'}
+            except BaseException as e:
+                return dict(_erreur(e), ok=False, out=out, kind='test', ligne=0)
+        return {'ok': True, 'out': out, 'err': '', 'type': '', 'ligne': 0, 'kind': ''}
+    finally:
+        sys.stdout = old
+
+def _pr_repl(line):
+    buf = _Sortie()
+    old = sys.stdout
+    sys.stdout = buf
+    err = None
+    try:
+        try:
+            # « single » affiche tout seul la valeur d'une expression, comme le vrai >>>
+            c = compile(line, _FICHIER, 'single')
+            _fin[0] = time.monotonic() + _DUREE_MAX
+            if _mon:
+                _mon.set_events(2, _ev)
+            try:
+                exec(c, _repl_ns)
+            finally:
+                if _mon:
+                    _mon.set_events(2, 0)
+        except BaseException as e:
+            err = _erreur(e)
+            err['ligne'] = 0
+        return {'out': buf.getvalue(), 'err': err}
+    finally:
+        sys.stdout = old
+`;
+  }
+
+  // Traduit une erreur Python en français simple. Le message d'origine reste affiché dans la console.
+  explainErr(type, msg, ligne) {
+    const ou = ligne ? 'Ligne ' + ligne + ' : ' : '';
+    const nom = (msg.match(/'([^']+)'/) || [])[1] || '';
+    const cas = {
+      Boucle: () => 'Ton programme tournait sans jamais s’arrêter, je l’ai coupé. Vérifie la condition de ta boucle : est-ce qu’elle finit par devenir fausse ?',
+      NameError: () => '« ' + nom + ' » n’existe pas (encore). Faute de frappe, variable pas créée, ou guillemets oubliés autour d’un texte ?',
+      UnboundLocalError: () => '« ' + nom + ' » est utilisée dans la fonction avant d’y avoir reçu une valeur.',
+      IndentationError: () => 'problème d’indentation. Après un « : », la ligne suivante doit être décalée de 4 espaces — et les lignes d’un même bloc bien alignées.',
+      TabError: () => 'tu mélanges tabulations et espaces. Utilise 4 espaces partout.',
+      SyntaxError: () => /never closed/.test(msg) ? 'tu as ouvert un « ' + nom + ' » sans le refermer.'
+        : /unterminated/.test(msg) ? 'il manque un guillemet pour fermer ton texte.'
+        : /expected ':'/.test(msg) ? 'il manque un « : » à la fin de la ligne.'
+        : /Maybe you meant '=='/.test(msg) ? 'pour comparer, il faut deux signes égal : ==. Un seul = range une valeur.'
+        : /Missing parentheses/.test(msg) ? 'print a besoin de parenthèses : print(…).'
+        : 'Python ne comprend pas cette ligne. Cherche une parenthèse, un guillemet ou un « : » oublié.',
+      TypeError: () => /can only concatenate|unsupported operand/.test(msg) ? 'tu mélanges deux types qui ne vont pas ensemble (du texte et un nombre ?). Convertis avec str() ou int().'
+        : /missing .* argument/.test(msg) ? 'il manque une valeur dans les parenthèses de l’appel.'
+        : /positional argument/.test(msg) ? 'tu donnes trop (ou pas assez) de valeurs à cette fonction.'
+        : /not callable/.test(msg) ? 'tu mets des parenthèses après quelque chose qui n’est pas une fonction.'
+        : 'cette opération n’est pas possible avec ce type de valeur.',
+      ValueError: () => 'le type est bon, mais pas la valeur. Par exemple, int("abc") est impossible.',
+      IndexError: () => 'tu demandes une position qui n’existe pas. Les positions commencent à 0, et la dernière est len(liste) - 1.',
+      KeyError: () => 'la clé ' + msg + ' n’existe pas dans ce dictionnaire.',
+      ZeroDivisionError: () => 'on ne peut pas diviser par zéro.',
+      AttributeError: () => 'cette méthode ou cet attribut n’existe pas ici. Vérifie son orthographe.',
+      ModuleNotFoundError: () => 'le module « ' + nom + ' » est introuvable. Vérifie son nom.',
+      FileNotFoundError: () => 'ce fichier n’existe pas. As-tu bien créé le fichier avant de le lire ?',
+      RecursionError: () => 'ta fonction s’appelle elle-même sans fin. Il lui faut un cas de base qui s’arrête.',
+      KeyboardInterrupt: () => 'tu as annulé la saisie.',
+    };
+    const t = cas[type] ? cas[type]() : msg;
+    return ou ? ou + t : t.charAt(0).toUpperCase() + t.slice(1);
   }
 
   componentDidMount() {
@@ -669,29 +800,16 @@ class Component extends DCLogic {
     this.applyTheme(save.theme);
     this.applyAccent();
 
-    const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
-    const loadMod = (name) =>
-      import(base + 'data/' + name)
-        .catch(() => import('./data/' + name))
-        .catch(() => fetch(base + 'data/' + name)
-          .then(r => { if (!r.ok) throw new Error(name + ' : HTTP ' + r.status); return r.text(); })
-          .then(txt => {
-            const exports = {};
-            const src = txt
-              .replace(/export\s+const\s+(\w+)\s*=/g, 'exports.$1 =')
-              .replace(/export\s+function\s+(\w+)/g, 'exports.$1 = function $1');
-            new Function('exports', src)(exports);
-            return exports;
-          }));
-    Promise.all([
-      loadMod('zones_a.js'),
-      loadMod('zones_b.js'),
-      loadMod('zones_c.js'),
-    ]).then(([a, b, c]) => {
-      this.setState({ zones: [].concat(a.ZONES_A, b.ZONES_B, c.ZONES_C), regions: c.REGIONS, placementQ: c.PLACEMENT });
-      this._placementPool = c.PLACEMENT;
-      this._zoneDepart = c.zoneDepart;
-      this.initWorld();
+    const charge = (src) => new Promise((ok, ko) => {
+      const el = document.createElement('script');
+      el.src = src; el.onload = ok; el.onerror = () => ko(new Error('Fichier introuvable : ' + src));
+      document.head.appendChild(el);
+    });
+    Promise.all(['world', 'zones_a', 'zones_b', 'zones_c'].map(n => charge('data/' + n + '.js'))).then(() => {
+      const R = window.ROXPY;
+      this.setState({ zones: [].concat(R.ZONES_A, R.ZONES_B, R.ZONES_C), regions: R.REGIONS, placementQ: R.PLACEMENT });
+      this._placementPool = R.PLACEMENT;
+      this._zoneDepart = R.zoneDepart;
       // 1 : cinématique d'ouverture — dès l'ouverture, AVANT l'écran du choix du nom
       if (!(this.state.save.cine || {})[1]) {
         this.mutSave(s => { s.cine = s.cine || {}; s.cine[1] = true; });
@@ -708,60 +826,52 @@ class Component extends DCLogic {
       const pend = this.state.save && this.state.save.cinePending;
       if (pend && this.cineDefs()[pend]) setTimeout(() => this.playSeq(pend), 600);
       // ouverture directe d'une zone via #zone-N (liens des cartes)
+      if (this.state.save.placement && location.hash === '#inventaire') this.setState({ screen: 'sac' });
+      if (this.state.save.placement && location.hash === '#missions') setTimeout(() => { const el = document.getElementById('missions'); if (el) el.scrollIntoView({ block: 'center' }); }, 100);
       const m = (location.hash || '').match(/^#zone-(\d+)$/);
       if (m) {
         const id = +m[1];
         const s = this.state.save;
-        if (s && s.placement) this.openZone(id);
+        if (s && s.placement && this.state.zones.some(z => z.id === id)) this.openZone(id);
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       }
     }).catch((err) => { this.setState({ bootError: String(err && err.message || err) }); });
 
-    // avatar sprites
-    this.sprites = ['assets/fox1.png', 'assets/fox2.png', 'assets/fox3.png'].map(src => { const im = new Image(); im.src = src; return im; });
-
-    // illustrations de lieux (planches de design)
-    this.landmarkImgs = {};
-    ['deco_village', 'deco_foret_jour', 'deco_foret_nuit', 'deco_automne', 'deco_montagne', 'deco_temple', 'deco_sommet', 'deco_sanctuaire'].forEach(n => {
-      const im = new Image(); im.src = 'assets/' + n + '.png'; this.landmarkImgs[n] = im;
-    });
-
-    // clavier monde
-    this.keys = {};
-    this._kd = (e) => this.onKeyWorld(e, true);
-    this._ku = (e) => this.onKeyWorld(e, false);
-    window.addEventListener('keydown', this._kd);
-    window.addEventListener('keyup', this._ku);
-
-    // boucle de jeu
-    this._raf = requestAnimationFrame((t) => this.loop(t));
-    this._posSaveT = 0;
+    // brouillon de code sauvegardé si l'onglet se ferme
+    this._onHide = () => this.flushDraft();
+    window.addEventListener('pagehide', this._onHide);
+    this._onEsc = (e) => { if (e.key === 'Escape' && this.state.modal && !this.state.video) this.closeModal(); };
+    window.addEventListener('keydown', this._onEsc);
 
     // responsive
-    this._onRes = () => { const n = window.innerWidth < 1150; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+    this._onRes = () => { const n = window.innerWidth < 1150, p = window.innerWidth < 700; if (n !== this.state.narrow || p !== this.state.phone) this.setState({ narrow: n, phone: p }); };
     window.addEventListener('resize', this._onRes);
     this._onRes();
 
-    // pyodide
+    this.loadPython();
+  }
+
+  loadPython() {
+    this.setState({ pyStatus: 'chargement' });
+    const url = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
     const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+    s.src = url + 'pyodide.js';
     s.onload = async () => {
       try {
-        this.py = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' });
+        this.py = await loadPyodide({ indexURL: url });
         this.py.runPython(this.PY_SETUP);
         this.setState({ pyStatus: 'prêt' });
-      } catch (e) { this.setState({ pyStatus: 'erreur' }); }
+      } catch (e) { console.error('[RoxPy] Python', e); this.setState({ pyStatus: 'erreur' }); }
     };
-    s.onerror = () => this.setState({ pyStatus: 'erreur' });
+    s.onerror = () => { s.remove(); this.setState({ pyStatus: 'erreur' }); };
     document.head.appendChild(s);
   }
 
   componentWillUnmount() {
-    window.removeEventListener('keydown', this._kd);
-    window.removeEventListener('keyup', this._ku);
-    cancelAnimationFrame(this._raf);
+    this.flushDraft();
+    window.removeEventListener('pagehide', this._onHide);
+    window.removeEventListener('keydown', this._onEsc);
     window.removeEventListener('resize', this._onRes);
-    this.stopCineTimer();
   }
 
   // ═══════════ AUDIO HOOKS (WebAudio, sans fichiers) ═══════════
@@ -823,7 +933,7 @@ class Component extends DCLogic {
         this._video.setAttribute('src', nextSrc);
         this._video.load();
         const p = this._video.play();
-        if (p && p.catch) p.catch(() => { this._video.muted = true; this._video.play().catch(() => {}); });
+        if (p && p.catch) p.catch((err) => { if (!this._video || (err && err.name === 'AbortError')) return; this._video.muted = true; this.setState({ videoMuet: true }); this._video.play().catch(() => {}); });
       }
       this.setState({ video: { list: v.list, i: v.i + 1, noSkip: v.noSkip } });
     } else {
@@ -832,30 +942,6 @@ class Component extends DCLogic {
       this.setState({ video: null });
       if (done) done();
     }
-  }
-
-  // ═══════════ CINÉMATIQUE EN FRAMES (storyboard officiel) ═══════════
-  startCine(to) {
-    this.stopCineTimer();
-    this.sfx('evo');
-    this.setState({ cine: { to, frame: 0, end: false } });
-    this._cineT = setInterval(() => {
-      const c = this.state.cine;
-      if (!c || c.end) { this.stopCineTimer(); return; }
-      if (c.frame < 5) {
-        this.setState({ cine: { to: c.to, frame: c.frame + 1, end: false } });
-      } else {
-        this.stopCineTimer();
-        this._cineEndT = setTimeout(() => {
-          const cc = this.state.cine;
-          if (cc) this.setState({ cine: { to: cc.to, frame: 5, end: true } });
-        }, 1100);
-      }
-    }, 1700);
-  }
-  stopCineTimer() {
-    if (this._cineT) { clearInterval(this._cineT); this._cineT = null; }
-    if (this._cineEndT) { clearTimeout(this._cineEndT); this._cineEndT = null; }
   }
 
   componentDidUpdate() { this.applyAccent(); }
@@ -918,569 +1004,24 @@ class Component extends DCLogic {
     save.lastDay = today;
   }
 
-  // ═══════════ MONDE JOUABLE ═══════════
-  initWorld() {
-    const zones = this.state.zones;
-    // positions des 35 zones : serpentin du bas (région 0) vers le sommet (région 4)
-    this.nodes = [];
-    const perR = [[], [], [], [], []];
-    zones.forEach(z => perR[z.region].push(z));
-    perR.forEach((zs, ri) => {
-      const yBase = this.H - 190 - ri * 300;
-      zs.forEach((z, k) => {
-        const n = zs.length;
-        const t = n > 1 ? k / (n - 1) : 0;
-        const x = ri % 2 === 0 ? 230 + t * (this.W - 460) : this.W - 230 - t * (this.W - 460);
-        const y = yBase + (k % 2 === 0 ? 34 : -44) + Math.sin(k * 2.1 + ri) * 14;
-        this.nodes.push({ id: z.id, icone: z.icone, titre: z.titre, x, y, ri });
-      });
-    });
-    this.nodes.sort((a, b) => a.id - b.id);
-    // décor pseudo-aléatoire (seedé)
-    let sd = 1234;
-    const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-    this.deco = [];
-    for (let i = 0; i < 170; i++) {
-      const x = 40 + rnd() * (this.W - 80), y = 40 + rnd() * (this.H - 80);
-      if (this.nodes.some(n => (n.x - x) ** 2 + (n.y - y) ** 2 < 130 * 130)) continue;
-      const ri = Math.max(0, Math.min(4, Math.floor((this.H - y) / 300)));
-      this.deco.push({ x, y, r: 10 + rnd() * 16, ri, v: rnd() });
-    }
-    // particules d'ambiance
-    this.parts = { fireflies: [], snow: [], leaves: [] };
-    for (let i = 0; i < 70; i++) this.parts.fireflies.push({ x: rnd() * this.W, y: this.H - 40 - rnd() * 560, p: rnd() * 6.28 });
-    for (let i = 0; i < 90; i++) this.parts.snow.push({ x: rnd() * this.W, y: rnd() * (this.H - 920), v: 0.5 + rnd() * 0.9, p: rnd() * 6.28 });
-    for (let i = 0; i < 40; i++) this.parts.leaves.push({ x: rnd() * this.W, y: rnd() * 280, v: 0.5 + rnd() * 0.8, p: rnd() * 6.28 });
-    this.clouds = [];
-    for (let i = 0; i < 6; i++) this.clouds.push({ x: rnd() * this.W, y: 60 + rnd() * (this.H - 500), s: 0.7 + rnd() * 0.9, v: 0.1 + rnd() * 0.25 });
-    // lieux illustrés (style Pokémon) — un repère par biome
-    this.landmarks = [
-      { img: 'deco_village', label: '🏘️ Village forestier', x: 560, y: this.H - 105, w: 230, h: 126 },
-      { img: 'deco_foret_jour', imgDark: 'deco_foret_nuit', label: '✨ Forêt enchantée', x: 1650, y: this.H - 350, w: 230, h: 126 },
-      { img: 'deco_automne', label: '🍂 Forêt automnale', x: 310, y: this.H - 640, w: 264, h: 100 },
-      { img: 'deco_montagne', label: '🏔️ Montagne enneigée', x: 330, y: this.H - 940, w: 230, h: 126 },
-      { img: 'deco_temple', label: '🌙 Temple lunaire', x: 1690, y: this.H - 940, w: 230, h: 126 },
-      { img: 'deco_sommet', label: '🐺 Sommet lunaire', x: 330, y: 318, w: 230, h: 126 },
-      { img: 'deco_sanctuaire', label: '🔮 Sanctuaire RoxPy', x: 1670, y: 318, w: 200, h: 126 },
-    ];
-    // coffres de région
-    this.chests = [];
-    for (let ri = 0; ri < 5; ri++) {
-      const last = this.nodes.find(n => n.id === (ri + 1) * 6);
-      const next = this.nodes.find(n => n.id === (ri + 1) * 6 + 1);
-      let cx, cy;
-      if (next) { cx = (last.x + next.x) / 2; cy = (last.y + next.y) / 2 + 60; }
-      else { cx = last.x + (last.x > this.W / 2 ? -110 : 110); cy = last.y - 16; }
-      this.chests.push({ ri, x: cx, y: cy });
-    }
-    // position de départ : près de la zone frontière
-    const save = this.state.save;
-    const fr = this.nodes.find(n => n.id === Math.min(35, save.unlocked)) || this.nodes[0];
-    this.game = save.pos && save.pos.x ? { x: save.pos.x, y: save.pos.y } : { x: fr.x, y: fr.y + 78 };
-    this.game.face = 1; this.game.bob = 0; this.game.moving = false;
-    this._spawnAt = performance.now();
-    this.forceUpdate();
-  }
-
-  onKeyWorld(e, down) {
-    const tag = (document.activeElement && document.activeElement.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (!this.state.save || !this.state.save.placement || this.state.screen !== 'accueil' || this.state.cine) return;
-    const k = e.key.toLowerCase();
-    const mapKeys = { arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right', z: 'up', w: 'up', s: 'down', q: 'left', a: 'left', d: 'right' };
-    if (mapKeys[k]) { this.keys[mapKeys[k]] = down; e.preventDefault(); return; }
-    if (down && (k === 'enter' || k === 'e')) {
-      const n = this.nearNode();
-      if (n && n.open) { e.preventDefault(); this.savePos(); this.openZone(n.id); }
-    }
-  }
-
-  nearNode() {
-    if (!this.nodes || !this.game) return null;
-    let best = null, bd = 1e9;
-    for (const n of this.nodes) {
-      const d = (n.x - this.game.x) ** 2 + (n.y - this.game.y) ** 2;
-      if (d < bd) { bd = d; best = n; }
-    }
-    if (best && bd < 85 * 85) {
-      const save = this.state.save;
-      return { id: best.id, titre: best.titre, icone: best.icone, open: true };
-    }
-    return null;
-  }
-
-  savePos() { if (this.game) this.mutSave(s => { s.pos = { x: Math.round(this.game.x), y: Math.round(this.game.y) }; }); }
-
-  getCanvas() {
-    if (!this.canvas || !this.canvas.isConnected) this.canvas = document.getElementById('roxpy-map');
-    return this.canvas;
-  }
-
-  loop(t) {
-    this._raf = requestAnimationFrame((tt) => this.loop(tt));
-    const cv = this.getCanvas();
-    if (!cv || !this.game || !this.nodes || this.state.screen !== 'accueil' || !this.state.save || !this.state.save.placement) return;
-    // déplacement
-    const g = this.game, k = this.keys, sp = 4.1;
-    let dx = (k.right ? 1 : 0) - (k.left ? 1 : 0);
-    let dy = (k.down ? 1 : 0) - (k.up ? 1 : 0);
-    if (dx && dy) { dx *= 0.707; dy *= 0.707; }
-    g.moving = !!(dx || dy);
-    if (g.moving) {
-      g.x = Math.max(36, Math.min(this.W - 36, g.x + dx * sp));
-      g.y = Math.max(60, Math.min(this.H - 26, g.y + dy * sp));
-      if (dx) g.face = dx > 0 ? 1 : -1;
-      g.bob = (g.bob + 0.22) % (Math.PI * 2);
-      if (t - this._posSaveT > 1500) { this._posSaveT = t; this.savePos(); }
-    }
-    this.draw(t);
-  }
-
-  draw(t) {
-    const cv = this.getCanvas(), ctx = cv.getContext('2d');
-    const save = this.state.save, g = this.game;
-    const dark = save.theme === 'dark';
-    const cam = {
-      x: Math.max(0, Math.min(this.W - this.VW, g.x - this.VW / 2)),
-      y: Math.max(0, Math.min(this.H - this.VH, g.y - this.VH / 2)),
-    };
-    // bandes de biomes (bas → haut : clairière, forêt, collines, montagne, sommet)
-    const bandsL = ['#a9d68f', '#8fc47e', '#c4cf92', '#c9cbb9', '#e6ebf2'];
-    const bandsD = ['#1a2b1f', '#16251c', '#1d2433', '#232a44', '#2c3358'];
-    const bands = dark ? bandsD : bandsL;
-    ctx.save();
-    ctx.translate(-cam.x, -cam.y);
-    for (let ri = 0; ri < 5; ri++) {
-      ctx.fillStyle = bands[ri];
-      ctx.fillRect(0, this.H - 300 * (ri + 1) - (ri === 4 ? 400 : 0), this.W, 300 + (ri === 4 ? 400 : 0));
-    }
-    // transitions douces entre bandes
-    for (let ri = 1; ri < 5; ri++) {
-      const y = this.H - 300 * ri;
-      const gr = ctx.createLinearGradient(0, y - 34, 0, y + 34);
-      gr.addColorStop(0, bands[ri]); gr.addColorStop(1, bands[ri - 1]);
-      ctx.fillStyle = gr;
-      ctx.fillRect(0, y - 34, this.W, 68);
-    }
-    // rivière décorative
-    ctx.strokeStyle = dark ? '#26436b' : '#7db8d9';
-    ctx.lineWidth = 34; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-40, this.H - 520);
-    ctx.bezierCurveTo(this.W * 0.3, this.H - 470, this.W * 0.55, this.H - 640, this.W + 40, this.H - 560);
-    ctx.stroke();
-    // courant animé de la rivière
-    ctx.strokeStyle = dark ? 'rgba(120,170,230,.4)' : 'rgba(255,255,255,.55)';
-    ctx.lineWidth = 5;
-    ctx.setLineDash([16, 30]);
-    ctx.lineDashOffset = -t / 14;
-    ctx.stroke();
-    ctx.setLineDash([]);
-    // chemin reliant les zones
-    ctx.strokeStyle = dark ? '#3d4368' : '#dcc394';
-    ctx.lineWidth = 26; ctx.lineJoin = 'round';
-    ctx.beginPath();
-    this.nodes.forEach((n, i) => { i === 0 ? ctx.moveTo(n.x, n.y) : ctx.lineTo(n.x, n.y); });
-    ctx.stroke();
-    ctx.strokeStyle = dark ? '#4a5180' : '#eadbb6';
-    ctx.lineWidth = 14;
-    ctx.stroke();
-    // décor : arbres / rochers / sapins enneigés selon le biome
-    for (const d of this.deco) {
-      if (d.x < cam.x - 60 || d.x > cam.x + this.VW + 60 || d.y < cam.y - 80 || d.y > cam.y + this.VH + 80) continue;
-      if (d.ri <= 1) { // arbres
-        ctx.fillStyle = dark ? '#0f1a13' : '#5d8f4e';
-        ctx.fillRect(d.x - 2.5, d.y, 5, d.r * 0.7);
-        ctx.beginPath(); ctx.arc(d.x, d.y - d.r * 0.4, d.r, 0, 7);
-        ctx.fillStyle = dark ? '#173022' : (d.v > 0.5 ? '#4e8040' : '#639a52');
-        ctx.fill();
-      } else if (d.ri === 2) { // buissons collines
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 0.75, 0, 7);
-        ctx.fillStyle = dark ? '#26304a' : '#a8b877';
-        ctx.fill();
-      } else { // rochers / sapins de neige
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y - d.r * 1.5);
-        ctx.lineTo(d.x - d.r * 0.8, d.y + d.r * 0.5);
-        ctx.lineTo(d.x + d.r * 0.8, d.y + d.r * 0.5);
-        ctx.closePath();
-        ctx.fillStyle = dark ? '#39406b' : (d.ri === 4 ? '#c3cfdd' : '#8d94a5');
-        ctx.fill();
-        if (d.ri === 4 && !dark) { ctx.fillStyle = '#f3f7fb'; ctx.beginPath(); ctx.moveTo(d.x, d.y - d.r * 1.5); ctx.lineTo(d.x - d.r * 0.35, d.y - d.r * 0.6); ctx.lineTo(d.x + d.r * 0.35, d.y - d.r * 0.6); ctx.closePath(); ctx.fill(); }
-      }
-    }
-    // lieux illustrés
-    for (const L of this.landmarks) {
-      if (L.x + L.w / 2 < cam.x - 40 || L.x - L.w / 2 > cam.x + this.VW + 40 || L.y + L.h < cam.y - 60 || L.y - L.h > cam.y + this.VH + 60) continue;
-      this.drawLandmark(ctx, L, dark);
-    }
-    // étoiles au sommet en mode sombre
-    if (dark) {
-      ctx.fillStyle = 'rgba(255,255,255,.7)';
-      for (let i = 0; i < 40; i++) {
-        const sx = (i * 397) % this.W, sy = (i * 211) % 500;
-        if ((Math.sin(t / 700 + i) + 1) / 2 > 0.4) ctx.fillRect(sx, sy, 2, 2);
-      }
-    }
-    // noms des régions
-    ctx.font = "800 22px 'Baloo 2', cursive";
-    ctx.textAlign = 'center';
-    this.state.regions.forEach((r, ri) => {
-      ctx.fillStyle = dark ? 'rgba(255,255,255,.35)' : 'rgba(19,34,56,.4)';
-      ctx.fillText(r.icone + ' ' + r.nom, this.W / 2, this.H - 300 * ri - 272);
-    });
-    // nuages
-    for (const cl of this.clouds) {
-      const cx2 = ((cl.x + t * 0.012 * cl.v * 10) % (this.W + 400)) - 200;
-      ctx.save();
-      ctx.globalAlpha = dark ? 0.07 : 0.45;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.ellipse(cx2, cl.y, 60 * cl.s, 17 * cl.s, 0, 0, 7);
-      ctx.ellipse(cx2 + 42 * cl.s, cl.y + 6 * cl.s, 44 * cl.s, 13 * cl.s, 0, 0, 7);
-      ctx.ellipse(cx2 - 42 * cl.s, cl.y + 8 * cl.s, 38 * cl.s, 12 * cl.s, 0, 0, 7);
-      ctx.fill();
-      ctx.restore();
-    }
-    // coffres de région
-    for (const c of this.chests) this.drawChest(ctx, c, t, dark);
-    // zones
-    const pulse = 1 + Math.sin(t / 300) * 0.12;
-    for (const n of this.nodes) {
-      const badge = save.badges.includes(n.id);
-      const open = n.id <= save.unlocked || badge;
-      const frontier = open && !badge && n.id === save.unlocked;
-      // halo frontière
-      if (frontier) {
-        ctx.beginPath(); ctx.arc(n.x, n.y, 34 * pulse, 0, 7);
-        ctx.strokeStyle = dark ? 'rgba(255,157,92,.55)' : 'rgba(232,135,60,.5)';
-        ctx.lineWidth = 4; ctx.stroke();
-      }
-      ctx.beginPath(); ctx.arc(n.x, n.y, 25, 0, 7);
-      ctx.fillStyle = badge ? (dark ? '#20342a' : '#e7f1df') : open ? (dark ? '#33280f' : '#fdeeda') : (dark ? '#1e2236' : '#e7e0d2');
-      ctx.fill();
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = badge ? (dark ? '#73C088' : '#2E7D32') : open ? (dark ? '#FF8A1E' : '#FF7A00') : (dark ? '#3d4368' : '#c9bda6');
-      ctx.stroke();
-      if (n.id % 6 === 0) {
-        ctx.beginPath(); ctx.arc(n.x, n.y, 31, 0, 7);
-        ctx.setLineDash([5, 6]);
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#E76F51';
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.font = '12px system-ui';
-        ctx.fillText('⚔️', n.x - 26, n.y - 22);
-      }
-      ctx.font = '20px system-ui';
-      ctx.fillText(open ? n.icone : '🔒', n.x, n.y + 7);
-      ctx.font = "900 12px 'Poppins', sans-serif";
-      ctx.fillStyle = dark ? 'rgba(255,255,255,.75)' : 'rgba(74,59,46,.8)';
-      ctx.fillText(String(n.id).padStart(2, '0'), n.x, n.y + 44);
-      if (badge) {
-        ctx.beginPath(); ctx.arc(n.x + 19, n.y - 17, 9, 0, 7);
-        ctx.fillStyle = dark ? '#8fd3a8' : '#6da65f'; ctx.fill();
-        ctx.font = '900 10px Nunito'; ctx.fillStyle = '#fff'; ctx.fillText('✓', n.x + 19, n.y - 13.5);
-      }
-    }
-    // avatar renard
-    const im = this.sprites[save.stage];
-    const bobY = g.moving ? Math.sin(g.bob) * 3.5 : Math.sin(t / 500) * 1.5;
-    ctx.beginPath(); ctx.ellipse(g.x, g.y + 4, 20, 7, 0, 0, 7);
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill();
-    if (im && im.complete && im.naturalWidth) {
-      const w = 52, h = w * (im.naturalHeight / im.naturalWidth);
-      const squash = g.moving ? 1 + Math.sin(g.bob * 2) * 0.05 : 1 + Math.sin(t / 520) * 0.018;
-      ctx.save();
-      ctx.translate(g.x, g.y + bobY);
-      ctx.scale(g.face * (2 - squash) * 0.5 + g.face * 0.5, squash);
-      if (dark) { ctx.shadowColor = 'rgba(255,177,92,.6)'; ctx.shadowBlur = 16; }
-      ctx.drawImage(im, -w / 2, -h + 6, w, h);
-      ctx.restore();
-    }
-    // poussière de course
-    if (!this.dust) this.dust = [];
-    if (g.moving && (!this._lastDust || t - this._lastDust > 90)) {
-      this._lastDust = t;
-      this.dust.push({ x: g.x - g.face * 16 + (Math.random() * 8 - 4), y: g.y + 2, born: t });
-    }
-    this.dust = this.dust.filter(d => t - d.born < 600);
-    // apparition : anneau + étincelles à l'arrivée sur la carte
-    if (this._spawnAt && t - this._spawnAt < 700) {
-      const p = (t - this._spawnAt) / 700;
-      ctx.globalAlpha = 1 - p;
-      ctx.strokeStyle = dark ? '#ffb15c' : '#FF7A00';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(g.x, g.y - 20, 12 + p * 46, 0, 7); ctx.stroke();
-      ctx.fillStyle = '#F6B73C';
-      for (let i = 0; i < 6; i++) {
-        const a2 = i * 1.047 + p * 1.5;
-        ctx.beginPath(); ctx.arc(g.x + Math.cos(a2) * (16 + p * 52), g.y - 20 + Math.sin(a2) * (16 + p * 52), 2.5 * (1 - p) + 0.5, 0, 7); ctx.fill();
-      }
-    }
-    for (const d of this.dust) {
-      const a = 1 - (t - d.born) / 600;
-      ctx.globalAlpha = a * 0.45;
-      ctx.fillStyle = dark ? '#8a93b8' : '#cbb894';
-      ctx.beginPath(); ctx.arc(d.x, d.y - (t - d.born) * 0.018, 2.6 + (t - d.born) * 0.006, 0, 7); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    // nom du joueur
-    ctx.font = "800 12px 'Poppins', sans-serif";
-    const nom = (this.state.save && this.state.save.nom && this.state.save.nom.trim()) || this.props.Nom || 'Pixel';
-    const tw = ctx.measureText(nom).width + 14;
-    ctx.fillStyle = dark ? 'rgba(10,12,22,.75)' : 'rgba(255,255,255,.85)';
-    ctx.beginPath(); ctx.roundRect(g.x - tw / 2, g.y - 96, tw, 19, 9); ctx.fill();
-    ctx.fillStyle = dark ? '#f2eee6' : '#4a3b2e';
-    ctx.fillText(nom, g.x, g.y - 82);
-    // particules d'ambiance
-    const inView = (x, y) => x > cam.x - 40 && x < cam.x + this.VW + 40 && y > cam.y - 40 && y < cam.y + this.VH + 40;
-    for (const f of this.parts.fireflies) {
-      const fx = f.x + Math.sin(t / 1100 + f.p) * 16, fy = f.y + Math.cos(t / 1500 + f.p) * 11;
-      if (!inView(fx, fy)) continue;
-      const a = 0.25 + 0.55 * (Math.sin(t / 320 + f.p) + 1) / 2;
-      ctx.globalAlpha = dark ? a : a * 0.4;
-      ctx.fillStyle = '#F6B73C';
-      ctx.beginPath(); ctx.arc(fx, fy, 2.1, 0, 7); ctx.fill();
-    }
-    for (const sn of this.parts.snow) {
-      const sy = (sn.y + t * 0.045 * sn.v) % (this.H - 920);
-      const sx = sn.x + Math.sin(t / 900 + sn.p) * 22;
-      if (!inView(sx, sy)) continue;
-      ctx.globalAlpha = 0.8;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(sx, sy, 2, 0, 7); ctx.fill();
-    }
-    for (const lf of this.parts.leaves) {
-      const ly = this.H - 895 + ((lf.y + t * 0.03 * lf.v) % 280);
-      const lx = lf.x + Math.sin(t / 700 + lf.p) * 26;
-      if (!inView(lx, ly)) continue;
-      ctx.save();
-      ctx.translate(lx, ly);
-      ctx.rotate(Math.sin(t / 500 + lf.p) * 1.2);
-      ctx.globalAlpha = 0.8;
-      ctx.fillStyle = lf.p > 3 ? '#E76F51' : '#F6B73C';
-      ctx.beginPath(); ctx.ellipse(0, 0, 4, 2.2, 0, 0, 7); ctx.fill();
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-    ctx.restore();
-    // panneau d'entrée de zone (fixe à l'écran)
-    const near = this.nearNode();
-    if (near) {
-      const msg = near.open ? (near.icone + '  Zone ' + near.id + ' · ' + near.titre + '   —   ⏎ Entrer') : ('🔒  Zone ' + near.id + ' · ' + near.titre + '   —   termine la zone précédente');
-      ctx.font = "800 15px 'Poppins', sans-serif";
-      const mw = ctx.measureText(msg).width + 40;
-      ctx.fillStyle = dark ? 'rgba(10,12,22,.88)' : 'rgba(255,255,255,.94)';
-      ctx.beginPath(); ctx.roundRect((this.VW - mw) / 2, this.VH - 62, mw, 42, 21); ctx.fill();
-      ctx.strokeStyle = near.open ? (dark ? '#ff9d5c' : '#e8873c') : (dark ? '#3d4368' : '#c9bda6');
-      ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = dark ? '#f2eee6' : '#4a3b2e';
-      ctx.textAlign = 'center';
-      ctx.fillText(msg, this.VW / 2, this.VH - 35);
-    }
-  }
-
-  drawLandmark(ctx, L, dark) {
-    const img = this.landmarkImgs && this.landmarkImgs[(dark && L.imgDark) ? L.imgDark : L.img];
-    if (!img || !img.complete || !img.naturalWidth) return;
-    const x = L.x - L.w / 2, y = L.y - L.h / 2;
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
-    ctx.fillStyle = dark ? '#0D1424' : '#fff';
-    ctx.beginPath(); ctx.roundRect(x - 5, y - 5, L.w + 10, L.h + 10, 16); ctx.fill();
-    ctx.restore();
-    ctx.save();
-    ctx.beginPath(); ctx.roundRect(x, y, L.w, L.h, 12); ctx.clip();
-    const s = Math.max(L.w / img.naturalWidth, L.h / img.naturalHeight);
-    const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-    ctx.drawImage(img, x + (L.w - iw) / 2, y + (L.h - ih) / 2, iw, ih);
-    ctx.restore();
-    ctx.font = "800 13px 'Poppins', sans-serif"; ctx.textAlign = 'center';
-    const tw = ctx.measureText(L.label).width + 22;
-    ctx.fillStyle = dark ? 'rgba(10,12,22,.82)' : 'rgba(255,255,255,.92)';
-    ctx.beginPath(); ctx.roundRect(L.x - tw / 2, y + L.h + 10, tw, 24, 12); ctx.fill();
-    ctx.fillStyle = dark ? '#dce3ea' : '#4a3b2e';
-    ctx.fillText(L.label, L.x, y + L.h + 27);
-  }
-
   // ═══════════ COFFRES DE RÉGION ═══════════
-  regionDone(ri) {
-    return this.state.zones.filter(z => z.region === ri).every(z => this.state.save.badges.includes(z.id));
+  openChest(ri) {
+    if (!window.ROXPY.coffre(this.state.save, ri).pret) return;
+    this.mutSave(s => { s.chests.push(ri); s.xp += 40; this.bumpDaily(s, { xpg: 40 }); });
+    this.sfx('chest');
+    const r = this.state.regions[ri];
+    this.setState({ modal: {
+      icone: '💎', sur: r.icone + ' ' + r.nom, titre: 'Coffre ouvert !', fete: true,
+      texte: 'Tu gagnes 3 cristaux de région et 40 XP.', ok: 'Super !',
+    } });
   }
 
-  drawChest(ctx, c, t, dark) {
-    const done = this.regionDone(c.ri);
-    const opened = this.state.save.chests.includes(c.ri);
-    const bounce = done && !opened ? Math.abs(Math.sin(t / 260)) * 4 : 0;
-    ctx.save();
-    ctx.translate(c.x, c.y - bounce);
-    if (done && !opened) {
-      ctx.beginPath(); ctx.arc(0, -6, 30 + Math.sin(t / 220) * 4, 0, 7);
-      ctx.fillStyle = 'rgba(246,183,60,.3)'; ctx.fill();
-    }
-    ctx.globalAlpha = done || opened ? 1 : 0.55;
-    ctx.fillStyle = '#8a5a2b';
-    ctx.beginPath(); ctx.roundRect(-16, -8, 32, 17, 4); ctx.fill();
-    ctx.fillStyle = opened ? '#6e4522' : '#a5713a';
-    ctx.beginPath(); ctx.roundRect(-16, opened ? -23 : -15, 32, 9, 4); ctx.fill();
-    ctx.fillStyle = '#F6B73C';
-    ctx.fillRect(-3, -13, 6, 15);
-    ctx.beginPath(); ctx.arc(0, -2, 3.4, 0, 7); ctx.fill();
-    if (!done && !opened) {
-      ctx.font = '11px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText('🔒', 0, -18);
-    }
-    if (opened) {
-      ctx.fillStyle = '#F6B73C';
-      for (let i = 0; i < 3; i++) {
-        const ph = (t / 7 + i * 40) % 30;
-        ctx.globalAlpha = 1 - ph / 30;
-        ctx.beginPath(); ctx.arc(-8 + i * 8, -24 - ph, 2, 0, 7); ctx.fill();
-      }
-    }
-    ctx.restore();
-    ctx.globalAlpha = 1;
-    ctx.font = "900 11px 'Poppins', sans-serif";
-    ctx.textAlign = 'center';
-    ctx.fillStyle = dark ? 'rgba(255,255,255,.6)' : 'rgba(19,34,56,.6)';
-    ctx.fillText(opened ? 'Coffre ouvert' : done ? 'Coffre ! Clique !' : 'Coffre de région', c.x, c.y + 24);
-  }
-
-  // ═══════════ SPRITE DU RENARD (dessiné image par image) ═══════════
-  tri(ctx, x1, y1, x2, y2, x3, y3, fill) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
-
-  drawFox(ctx, g, t, stage, dark) {
-    const pals = [
-      { fur: '#f29a48', fur2: '#d9722a', belly: '#fff0dc', dark: '#6e4322', tip: '#fff6ea' },
-      { fur: '#e8802e', fur2: '#c25c17', belly: '#ffe6c6', dark: '#5d371a', tip: '#ffffff' },
-      { fur: '#ccd7ec', fur2: '#9fb0d4', belly: '#f5f9ff', dark: '#54628c', tip: '#ffffff' },
-    ];
-    const p = pals[stage];
-    const s = [0.8, 0.95, 1.05][stage];
-    const w = g.moving ? Math.sin(g.bob * 2.2) : 0;
-    const hop = g.moving ? Math.abs(Math.sin(g.bob * 2.2)) * 2.2 : Math.sin(t / 550) * 1.1;
-    ctx.beginPath(); ctx.ellipse(g.x, g.y + 2, 17 * s, 6 * s, 0, 0, 7);
-    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill();
-    ctx.save();
-    ctx.translate(g.x, g.y - hop);
-    ctx.scale(s, s);
-    if (dark || stage === 2) { ctx.shadowColor = stage === 2 ? 'rgba(160,190,255,.8)' : 'rgba(255,177,92,.45)'; ctx.shadowBlur = 14; }
-    const dir = g.dir || 'down';
-    if (dir === 'left') ctx.scale(-1, 1);
-    if (dir === 'left' || dir === 'right') this.foxSide(ctx, p, w, t);
-    else if (dir === 'up') this.foxBack(ctx, p, w, t);
-    else this.foxFront(ctx, p, w, t);
-    ctx.restore();
-    if (stage === 2) {
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.4 + 0.5 * Math.abs(Math.sin(t / 350))) + ')';
-      ctx.beginPath(); ctx.arc(g.x + 20, g.y - 48, 2, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(g.x - 22, g.y - 30, 1.6, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(g.x + 16, g.y - 12, 1.4, 0, 7); ctx.fill();
-    }
-  }
-
-  foxSide(ctx, p, w, t) {
-    // queue qui remue
-    ctx.save();
-    ctx.translate(-14, -20);
-    ctx.rotate(-0.45 + Math.sin(t / 260) * 0.14 + w * 0.1);
-    ctx.beginPath(); ctx.ellipse(-11, 0, 14, 6.5, 0, 0, 7); ctx.fillStyle = p.fur2; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(-20, 0, 6, 5, 0, 0, 7); ctx.fillStyle = p.tip; ctx.fill();
-    ctx.restore();
-    // pattes alternées
-    ctx.fillStyle = p.dark;
-    const legs = [[-10, w], [-5, -w], [7, -w], [12, w]];
-    for (const l of legs) ctx.fillRect(l[0] + l[1] * 3 - 2.2, -9, 4.4, 10);
-    // corps + ventre
-    ctx.beginPath(); ctx.ellipse(0, -18, 17, 10.5, 0, 0, 7); ctx.fillStyle = p.fur; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(2, -13.5, 11, 5.5, 0, 0, 7); ctx.fillStyle = p.belly; ctx.fill();
-    // tête
-    ctx.beginPath(); ctx.arc(15, -30, 10.5, 0, 7); ctx.fillStyle = p.fur; ctx.fill();
-    this.tri(ctx, 8, -37, 6, -48, 15, -39, p.fur2);
-    this.tri(ctx, 16, -39, 22, -49, 25, -37, p.fur2);
-    // museau + truffe + œil
-    ctx.beginPath(); ctx.ellipse(22, -27, 6.5, 4.5, 0, 0, 7); ctx.fillStyle = p.belly; ctx.fill();
-    ctx.beginPath(); ctx.arc(27.5, -27.5, 2, 0, 7); ctx.fillStyle = '#2a1a10'; ctx.fill();
-    ctx.beginPath(); ctx.arc(17, -31, 1.8, 0, 7); ctx.fillStyle = '#2a1a10'; ctx.fill();
-  }
-
-  foxFront(ctx, p, w, t) {
-    // queue qui dépasse sur le côté
-    ctx.save(); ctx.translate(10, -13); ctx.rotate(0.65 + Math.sin(t / 260) * 0.16);
-    ctx.beginPath(); ctx.ellipse(9, 0, 12, 6, 0, 0, 7); ctx.fillStyle = p.fur2; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(17, 0, 5.5, 5, 0, 0, 7); ctx.fillStyle = p.tip; ctx.fill();
-    ctx.restore();
-    // pattes
-    ctx.fillStyle = p.dark;
-    ctx.fillRect(-8.5 - w * 2, -9, 4.5, 10);
-    ctx.fillRect(4 + w * 2, -9, 4.5, 10);
-    // corps + ventre
-    ctx.beginPath(); ctx.ellipse(0, -18, 13, 13, 0, 0, 7); ctx.fillStyle = p.fur; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0, -14, 8, 8, 0, 0, 7); ctx.fillStyle = p.belly; ctx.fill();
-    // tête + oreilles (intérieur sombre)
-    ctx.beginPath(); ctx.arc(0, -34, 12, 0, 7); ctx.fillStyle = p.fur; ctx.fill();
-    this.tri(ctx, -12, -40, -9, -53, -3, -42, p.fur2);
-    this.tri(ctx, 3, -42, 9, -53, 12, -40, p.fur2);
-    this.tri(ctx, -9.5, -42.5, -8.3, -50, -5, -43.5, '#3a2415');
-    this.tri(ctx, 5, -43.5, 8.3, -50, 9.5, -42.5, '#3a2415');
-    // joues + truffe + yeux
-    ctx.beginPath(); ctx.ellipse(0, -29, 7.5, 5.5, 0, 0, 7); ctx.fillStyle = p.belly; ctx.fill();
-    ctx.beginPath(); ctx.arc(0, -30.5, 2.2, 0, 7); ctx.fillStyle = '#2a1a10'; ctx.fill();
-    ctx.fillStyle = '#2a1a10';
-    ctx.beginPath(); ctx.arc(-5, -36.5, 1.9, 0, 7); ctx.fill();
-    ctx.beginPath(); ctx.arc(5, -36.5, 1.9, 0, 7); ctx.fill();
-  }
-
-  foxBack(ctx, p, w, t) {
-    // queue au centre, bien visible de dos
-    ctx.save(); ctx.translate(0, -11); ctx.rotate(Math.sin(t / 240) * 0.22 + w * 0.1);
-    ctx.beginPath(); ctx.ellipse(0, 9, 6.5, 13, 0, 0, 7); ctx.fillStyle = p.fur2; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0, 18, 5.5, 6, 0, 0, 7); ctx.fillStyle = p.tip; ctx.fill();
-    ctx.restore();
-    // pattes
-    ctx.fillStyle = p.dark;
-    ctx.fillRect(-8.5 - w * 2, -9, 4.5, 10);
-    ctx.fillRect(4 + w * 2, -9, 4.5, 10);
-    // corps
-    ctx.beginPath(); ctx.ellipse(0, -18, 13, 13, 0, 0, 7); ctx.fillStyle = p.fur; ctx.fill();
-    // tête de dos + oreilles
-    ctx.beginPath(); ctx.arc(0, -34, 12, 0, 7); ctx.fillStyle = p.fur; ctx.fill();
-    this.tri(ctx, -12, -40, -9, -53, -3, -42, p.fur2);
-    this.tri(ctx, 3, -42, 9, -53, 12, -40, p.fur2);
-  }
-
-  mapClick(e) {
-    const cv = this.getCanvas();
-    if (!cv || !this.nodes || !this.game) return;
-    const r = cv.getBoundingClientRect();
-    const sx = (e.clientX - r.left) * (this.VW / r.width);
-    const sy = (e.clientY - r.top) * (this.VH / r.height);
-    const cam = {
-      x: Math.max(0, Math.min(this.W - this.VW, this.game.x - this.VW / 2)),
-      y: Math.max(0, Math.min(this.H - this.VH, this.game.y - this.VH / 2)),
-    };
-    const wx = sx + cam.x, wy = sy + cam.y;
-    const save = this.state.save;
-    for (const c of this.chests) {
-      if ((c.x - wx) ** 2 + (c.y - wy) ** 2 < 32 * 32) {
-        if (this.regionDone(c.ri) && !save.chests.includes(c.ri)) {
-          this.mutSave(s => {
-            if (!s.chests.includes(c.ri)) { s.chests.push(c.ri); s.xp += 40; this.bumpDaily(s, { xpg: 40 }); }
-          });
-          this.sfx('chest');
-        }
-        return;
-      }
-    }
-    for (const n of this.nodes) {
-      if ((n.x - wx) ** 2 + (n.y - wy) ** 2 < 30 * 30) {
-        const dist = (n.x - this.game.x) ** 2 + (n.y - this.game.y) ** 2;
-        if (dist < 150 * 150) { this.savePos(); this.openZone(n.id); }
-        else { this.game.x = n.x; this.game.y = n.y + 70; this.savePos(); } // téléport doux vers la zone
-        return;
-      }
-    }
+  // ═══════════ FENÊTRE DU JEU ═══════════
+  closeModal(viaOk) {
+    const m = this.state.modal; if (!m) return;
+    this.setState({ modal: null });
+    if (viaOk && m.onOk) m.onOk();
+    else if (!viaOk && m.onNon) m.onNon();
   }
 
   // ═══════════ ZONES / EXERCICES ═══════════
@@ -1496,12 +1037,20 @@ class Component extends DCLogic {
 
   openZone(id) {
     // accès libre : on peut aller à n'importe quelle zone, mais on avertit si on saute des leçons non validées
+    this.flushDraft();
+    if (this._advT) { clearTimeout(this._advT); this._advT = null; }
     if (!this._skipWarnDone) {
       const s = this.state.save;
       const badge = (s.badges || []).includes(id);
       if (!badge && id > (s.unlocked || 1)) {
-        if (!window.confirm('⚠️ Tu n\u2019as pas encore validé les zones précédentes.\n\nTu peux quand même y aller, mais les leçons d\u2019avant t\u2019aideraient à réussir celle-ci.\n\nOuvrir la zone ' + id + ' quand même ?')) return;
-        this.mutSave(x => { x.unlocked = Math.max(x.unlocked || 1, id); });
+        const z = this.state.zones.find(x => x.id === id);
+        this.setState({ modal: {
+          icone: z.icone, sur: 'Zone ' + id, titre: z.titre,
+          texte: 'Tu n’as pas encore validé les zones précédentes. Tu peux y aller quand même, mais les leçons d’avant t’aideraient à la réussir.',
+          ok: 'Y aller quand même', non: 'Pas encore',
+          onOk: () => { this.mutSave(x => { x.unlocked = Math.max(x.unlocked || 1, id); }); this.openZone(id); },
+        } });
+        return;
       }
     }
     this._skipWarnDone = true;
@@ -1521,18 +1070,45 @@ class Component extends DCLogic {
     }
     this._skipWarnDone = false;
     const z = this.state.zones.find(x => x.id === id);
-    const key = id + ':0';
-    this.keys = {};
+    // on reprend au premier défi pas encore réussi
+    const d = this.state.save.done;
+    const i = z.ex.findIndex((_, k) => !d[id + ':' + k]);
+    const tab = i >= 0 ? i : (!d[id + ':boss'] ? 'boss' : (this.quizOk(z) ? 0 : 'quiz'));
+    const ex = tab === 'boss' ? z.boss : z.ex[tab] || z.ex[0];
+    const key = id + ':' + tab;
     if (this._outT) { clearInterval(this._outT); this._outT = null; }
     this.setState({
-      screen: 'zone', zoneId: id, tab: 0,
-      code: (this.state.save.codes || {})[key] || z.ex[0].starter,
+      screen: 'zone', zoneId: id, tab,
+      code: (this.state.save.codes || {})[key] || ex.starter,
       outLines: [], runErr: '', success: false, acList: [],
       quiz: { idx: 0, sel: -1, answered: false, score: 0, done: false, order: this.buildQuizOrder(z) },
     });
+    window.scrollTo(0, 0);
+  }
+  quizOk(z) { return (this.state.save.quiz[z.id] || 0) >= Math.ceil(z.quiz.length * 2 / 3); }
+  goHome() {
+    this.flushDraft();
+    if (this._advT) { clearTimeout(this._advT); this._advT = null; }
+    if (this._outT) { clearInterval(this._outT); this._outT = null; }
+    this.setState({ screen: 'accueil', outLines: [], runErr: '', success: false });
+    window.scrollTo(0, 0);
+  }
+  // le code tapé est gardé même sans cliquer sur Exécuter
+  setCode(code) {
+    this.setState({ code });
+    this._draft = { key: this.keyFor(), code };
+    clearTimeout(this._draftT);
+    this._draftT = setTimeout(() => this.flushDraft(), 900);
+  }
+  flushDraft() {
+    clearTimeout(this._draftT);
+    const d = this._draft; if (!d || !this.state.save) return;
+    this._draft = null;
+    this.mutSave(s => { if (!s.codes) s.codes = {}; s.codes[d.key] = d.code; });
   }
   switchTab(t) {
     const z = this.zone();
+    this.flushDraft();
     if (this._advT) { clearTimeout(this._advT); this._advT = null; }
     if (this._outT) { clearInterval(this._outT); this._outT = null; }
     if (t === 'quiz') { this.setState({ tab: 'quiz', quiz: { idx: 0, sel: -1, answered: false, score: 0, done: false, order: this.buildQuizOrder(z) } }); return; }
@@ -1558,7 +1134,7 @@ class Component extends DCLogic {
     const fn = this.py.globals.get('_pr_run');
     let res;
     try { res = fn(code, test || ''); }
-    catch (e) { fn.destroy(); return { ok: false, out: '', err: 'Erreur interne : ' + (e.message || e), kind: 'run' }; }
+    catch (e) { fn.destroy(); return { ok: false, out: '', err: String(e.message || e), type: 'Erreur interne', ligne: 0, kind: 'run' }; }
     const obj = res.toJs({ dict_converter: Object.fromEntries });
     res.destroy(); fn.destroy();
     return obj;
@@ -1587,26 +1163,29 @@ class Component extends DCLogic {
     if (!this.py || this.state.pyStatus !== 'prêt') return;
     const ex = this.curEx(); if (!ex) return;
     const key = this.keyFor();
-    this.mutSave(s => { if (!s.codes) s.codes = {}; s.codes[key] = this.state.code; });
+    this._draft = { key, code: this.state.code };
+    this.flushDraft();
     const obj = this.pyRun(this.state.code, validate ? ex.test : '');
     const isRunErr = !obj.ok && obj.kind === 'run';
-    const outLines = this.fmtOut(obj.out, isRunErr ? obj.err : '');
+    const brut = obj.type && obj.type !== 'Boucle' ? obj.type + ' : ' + obj.err : '';
+    const outLines = this.fmtOut(obj.out, isRunErr ? brut : '');
+    const expl = obj.type ? this.explainErr(obj.type, obj.err, obj.ligne) : obj.err;
     if (validate && obj.ok) {
       this.setState({ runErr: '', success: false });
-      this.animateOut(outLines, () => {
-        this.setState({ success: true });
-        this.sfx('success');
-        this.markDone(key);
-        if (this._advT) clearTimeout(this._advT);
-        this._advT = setTimeout(() => { this._advT = null; this.advance(); }, 2100);
-      });
+      // réussite enregistrée tout de suite : quitter la page pendant l'affichage ne la fait pas perdre
+      if (this._outT) { clearInterval(this._outT); this._outT = null; }
+      this.setState({ outLines, success: true });
+      this.sfx('success');
+      this.markDone(key);
+      if (this._advT) clearTimeout(this._advT);
+      this._advT = setTimeout(() => { this._advT = null; if (!this.state.modal) this.advance(); }, 2100);
     } else if (validate && !obj.ok) {
       const att = Object.assign({}, this.state.attempts); att[key] = (att[key] || 0) + 1;
-      this.setState({ attempts: att, success: false, runErr: obj.kind === 'test' ? ('Pas encore ! ' + obj.err) : ('Ton code plante : ' + obj.err) });
+      this.setState({ attempts: att, success: false, errLine: obj.ligne || 0, runErr: obj.kind === 'test' ? ('Pas encore ! ' + expl) : expl });
       this.sfx('error');
       this.animateOut(outLines);
     } else {
-      this.setState({ runErr: '', success: false });
+      this.setState({ runErr: isRunErr ? expl : '', errLine: obj.ligne || 0, success: false });
       this.animateOut(outLines);
     }
   }
@@ -1658,9 +1237,9 @@ class Component extends DCLogic {
       if (d.after) d.after();
     }, { skippable: false });
   }
-  playOnce(vids, delay) {
+  playOnce(vids) {
     this.mutSave(s => { s.cine = s.cine || {}; vids.forEach(v => { s.cine[v] = true; }); });
-    setTimeout(() => this.playVideos(vids.map(v => this.vid(v))), delay || 700);
+    this.playVideos(vids.map(v => this.vid(v)));
   }
   afterBadge(save) {
     if (save._newBadge) {
@@ -1671,13 +1250,25 @@ class Component extends DCLogic {
     if (!zid) return;
     this.mutSave(s => { delete s._cineZone; });
     const seen = save.cine || {};
-    if (zid === 7 && !seen[4]) this.playOnce([4]);            // 4 : relique de fin de forêt
-    else if (zid === 11 && !seen[10]) this.playOnce([10]);    // 10 : escalade du rocher
-    else if (zid === 15 && !seen[2]) setTimeout(() => this.playSeq('evo1'), 700);   // 2→5→6 : renardeau → renard
-    else if (zid === 18 && !seen[11]) this.playOnce([11]);    // 11 : portail lunaire
-    else if (zid === 20 && !seen[12]) this.playOnce([12]);    // 12 : souvenir du renardeau
-    else if (zid === 22 && !seen[13]) setTimeout(() => this.playSeq('evo2'), 700);  // 13→14 : → renard argenté
-    else if (zid === 35 && !seen[18]) setTimeout(() => this.playSeq('ending'), 900); // 18→19 : victoire + crédits
+    const films = { 7: [4], 11: [10], 18: [11], 20: [12] };          // 4 relique · 10 rocher · 11 portail · 12 souvenir
+    const suites = { 15: ['evo1', 2], 22: ['evo2', 13], 35: ['ending', 18] }; // évolutions et fin
+    let film = null;
+    if (suites[zid] && !seen[suites[zid][1]]) {
+      const cle = suites[zid][0];
+      // noté tout de suite : si l'onglet se ferme avant la vidéo, elle reprendra au prochain lancement
+      this.mutSave(s => { s.cinePending = cle; });
+      film = () => this.playSeq(cle);
+    } else if (films[zid] && !seen[films[zid][0]]) film = () => this.playOnce(films[zid]);
+    const z = this.state.zones.find(x => x.id === zid);
+    const next = this.state.zones.find(x => x.id === window.ROXPY.zoneCourante(this.state.save));
+    this.setState({ modal: {
+      badge: true, fete: true, icone: z.icone, sur: 'Badge débloqué', titre: z.titre,
+      texte: '+50 XP · ' + save.badges.length + ' badge' + (save.badges.length > 1 ? 's' : '') + ' sur 35',
+      ok: film ? 'Voir la suite ✨' : next ? 'Zone ' + next.id + ' · ' + next.titre + ' →' : 'Retour au monde',
+      non: next || film ? '🗺️ Retour à la carte' : '',
+      onOk: () => { if (film) { film(); this.goHome(); } else if (next) this.openZone(next.id); else this.goHome(); },
+      onNon: () => { if (film) film(); this.goHome(); },
+    } });
   }
 
   // ═══════════ AUTOCOMPLÉTION ═══════════
@@ -1709,12 +1300,23 @@ class Component extends DCLogic {
     const start = cursor - prefix.length;
     const fnLike = this.PY_WORDS.includes(word) && !['True','False','None','and','or','not','in','is','import','from','return','yield','def','class','for','while','if','elif','else','try','except','finally','with','global','continue','break','pass','self','math','random','json','datetime','pi'].includes(word);
     const ins = word + (fnLike ? '(' : '');
-    const next = code.slice(0, start) + ins + code.slice(cursor);
-    this.setState({ code: next, acList: [], acIndex: 0 });
-    setTimeout(() => { ta.selectionStart = ta.selectionEnd = start + ins.length; ta.focus(); }, 0);
+    this.edReplace(ta, start, cursor, ins);
+    this.setState({ acList: [], acIndex: 0 });
+  }
+  // remplace une portion du code en gardant l'historique d'annulation du navigateur (Ctrl+Z)
+  edReplace(ta, a, b, txt) {
+    ta.focus(); ta.setSelectionRange(a, b);
+    let ok = false;
+    try { ok = document.execCommand(txt ? 'insertText' : 'delete', false, txt); } catch (err) {}
+    if (!ok) {
+      const v = this.state.code;
+      this.setCode(v.slice(0, a) + txt + v.slice(b));
+      setTimeout(() => ta.setSelectionRange(a + txt.length, a + txt.length), 0);
+    }
   }
   editorKey(e) {
     this._ta = e.target;
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.setState({ acList: [] }); this.run(e.shiftKey); return; }
     const list = this.state.acList || [];
     const hasAc = list.length > 0;
     const sel = Math.max(0, Math.min(list.length - 1, this.state.acIndex || 0));
@@ -1730,15 +1332,78 @@ class Component extends DCLogic {
       const cursor = e.target.selectionStart;
       const { list: fresh } = this.acCandidates(this.state.code, cursor);
       if (fresh.length) { e.preventDefault(); this.acInsert(fresh[Math.min(sel, fresh.length - 1)]); return; }
-      if (e.key === 'Enter') return; // pas de suggestion : Entrée = nouvelle ligne normale
-      // Tab sans suggestion : indentation
-      e.preventDefault();
-      const st = e.target.selectionStart, en = e.target.selectionEnd;
-      const v = this.state.code;
-      this.setState({ code: v.slice(0, st) + '    ' + v.slice(en) });
-      const ta = e.target;
-      setTimeout(() => { ta.selectionStart = ta.selectionEnd = st + 4; }, 0);
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const ta = e.target, st = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
+        const deb = v.lastIndexOf('\n', st - 1) + 1;
+        if (e.shiftKey || v.slice(st, en).includes('\n')) {
+          // plusieurs lignes, ou Maj+Tab : on décale tout le bloc
+          const bloc = v.slice(deb, en);
+          const neuf = bloc.split('\n').map(l => e.shiftKey ? l.replace(/^ {1,4}/, '') : '    ' + l).join('\n');
+          if (neuf !== bloc) { this.edReplace(ta, deb, en, neuf); ta.setSelectionRange(st === en ? Math.max(deb, st + neuf.length - bloc.length) : deb, en + neuf.length - bloc.length); }
+        } else this.edReplace(ta, st, en, '    ');
+        return;
+      }
     }
+    if (e.key === 'Enter' && !e.isComposing) {
+      // on garde l'indentation, et on l'augmente après un « : »
+      const ta = e.target, st = ta.selectionStart, v = ta.value;
+      const ligne = v.slice(v.lastIndexOf('\n', st - 1) + 1, st);
+      const code = ligne.replace(/#.*$/, '').trimEnd();
+      let ind = ligne.match(/^ */)[0];
+      if (code.endsWith(':')) ind += '    ';
+      else if (/^\s*(return|break|continue|pass|raise)\b/.test(code)) ind = ind.slice(4);
+      if (ind) { e.preventDefault(); this.edReplace(ta, st, ta.selectionEnd, '\n' + ind); }
+      return;
+    }
+    if (e.key === 'Backspace' && e.target.selectionStart === e.target.selectionEnd) {
+      // efface une indentation entière d'un coup
+      const ta = e.target, st = ta.selectionStart;
+      const avant = ta.value.slice(ta.value.lastIndexOf('\n', st - 1) + 1, st);
+      if (avant && /^ +$/.test(avant) && avant.length % 4 === 0) { e.preventDefault(); this.edReplace(ta, st - 4, st, ''); }
+    }
+  }
+
+  // ═══════════ COLORATION DU CODE ═══════════
+  // Construit des nœuds texte (jamais de HTML) : ce que tape le joueur n'est pas interprété.
+  tokens(src) {
+    const re = /(#[^\n]*)|((?:\b[rbfRBF]{1,2})?(?:"""[\s\S]*?(?:"""|$)|\'\'\'[\s\S]*?(?:\'\'\'|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|\b(\d[\d_]*(?:\.\d+)?)\b|([A-Za-z_\u00c0-\u024f][\w\u00c0-\u024f]*)/g;
+    const mots = new Set('and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' '));
+    const consts = new Set(['True', 'False', 'None', 'self']);
+    const out = []; let i = 0, m, prec = '';
+    while ((m = re.exec(src))) {
+      if (m.index > i) out.push(['', src.slice(i, m.index)]);
+      let c = '';
+      if (m[1]) c = 'com'; else if (m[2]) c = 'str'; else if (m[3]) c = 'num';
+      else if (mots.has(m[4])) c = 'kw';
+      else if (consts.has(m[4])) c = 'cst';
+      else if (prec === 'def' || prec === 'class' || src[re.lastIndex] === '(') c = 'fn';
+      prec = m[4] || '';
+      out.push([c, m[0]]); i = re.lastIndex;
+    }
+    if (i < src.length) out.push(['', src.slice(i)]);
+    return out;
+  }
+  paint(el, src) {
+    if (!el || el.__src === src) return;
+    el.__src = src;
+    el.replaceChildren(...this.tokens(src).map(([c, t]) => {
+      if (!c) return document.createTextNode(t);
+      const s = document.createElement('span'); s.className = 'py-' + c; s.textContent = t; return s;
+    }));
+  }
+  // texte de leçon : les bouts de code cités — print(), nb_pommes, sep="-" — ressortent
+  prose(el, src) {
+    if (!el || el.__src === src) return;
+    el.__src = src;
+    const re = /(?:[A-Za-z_][\w.]*|(?<=\s)\.[a-z_]+)\((?!s\)|e\)|x\)|es\))[^()\n]{0,34}\)|\b[A-Za-z]\w*_\w+\b|\b__\w+__\b/g;
+    const out = []; let i = 0, m;
+    while ((m = re.exec(src))) {
+      if (m.index > i) out.push(document.createTextNode(src.slice(i, m.index)));
+      const c = document.createElement('code'); c.className = 'in-code'; c.textContent = m[0]; out.push(c); i = re.lastIndex;
+    }
+    out.push(document.createTextNode(src.slice(i)));
+    el.replaceChildren(...out);
   }
 
   // ═══════════ QUIZ (ordre mélangé à chaque tentative) ═══════════
@@ -1781,12 +1446,6 @@ class Component extends DCLogic {
           this.badgeCheck(s, this.state.zoneId);
         });
         this.afterBadge(save);
-        // niveau terminé → on referme la zone et on revient sur l'écran général
-        setTimeout(() => {
-          this.keys = {};
-          this._spawnAt = performance.now();
-          this.setState({ screen: 'accueil', outLines: [], runErr: '', success: false, quiz: null });
-        }, 1900);
       }
     }
   }
@@ -1825,15 +1484,11 @@ class Component extends DCLogic {
     if (skip) {
       // « Je débute » : vraie nouvelle partie, tout repart de zéro
       // on garde la 1 (déjà vue à l'ouverture) mais on réactive toutes les autres cinématiques
-      this.mutSave(s => { s.placement = true; s.unlocked = 1; s.badges = []; s.xp = 0; s.stage = 0; s.pos = null; s.cine = { 1: true }; s.cinePending = null; });
-      this.game = null;
-      this.initWorld();
+      this.mutSave(s => { s.placement = true; s.unlocked = 1; s.badges = []; s.xp = 0; s.stage = 0; s.done = {}; s.quiz = {}; s.codes = {}; s.chests = []; s.pos = null; s.cine = { 1: true }; s.cinePending = null; });
       this.setState({ screen: 'accueil' });
       return;
     }
     this.mutSave(s => { s.placement = true; s.unlocked = Math.max(s.unlocked, start); s.pos = null; });
-    this.game = null;
-    this.initWorld();
     this.setState({ screen: 'accueil' });
     // départ avancé (test de placement) : valide les badges des zones précédentes,
     // donne l'XP, place le bon stade et marque les cinématiques déjà « vécues »
@@ -1869,17 +1524,20 @@ class Component extends DCLogic {
     if (!line || !this.py || this.state.pyStatus !== 'prêt') return;
     const hist = this.state.repl.slice(-160);
     hist.push({ text: '>>> ' + line, style: { color: '#8fd3a8', whiteSpace: 'pre-wrap' } });
-    let out = '';
     const fn = this.py.globals.get('_pr_repl');
-    try { out = fn(line); } catch (e) { out = 'Erreur : ' + (e.message || e); }
+    let r = { out: '', err: null };
+    try { const res = fn(line); r = res.toJs({ dict_converter: Object.fromEntries }); res.destroy(); }
+    catch (e) { r.err = { type: 'Erreur', err: String(e.message || e), ligne: 0 }; }
     fn.destroy();
-    if (out) out.replace(/\n$/, '').split('\n').forEach(l => hist.push({ text: l, style: { color: '#f0c89a', whiteSpace: 'pre-wrap' } }));
+    if (r.out) r.out.replace(/\n$/, '').split('\n').slice(0, 200).forEach(l => hist.push({ text: l || ' ', style: { color: '#f0c89a', whiteSpace: 'pre-wrap' } }));
+    if (r.err) hist.push({ text: this.explainErr(r.err.type, r.err.err, 0), style: { color: '#ff9b8d', whiteSpace: 'pre-wrap' } });
+    this._cmds = (this._cmds || []).concat(line); this._cmdI = this._cmds.length;
     this.setState({ repl: hist, replIn: '' });
   }
 
   get RARETES() {
     return [
-      { nom: 'Commun', c: '#8B8776' },
+      { nom: 'Commun', c: '#5E9C6E' },
       { nom: 'Rare', c: '#5DADE2' },
       { nom: 'Épique', c: '#7E57C2' },
       { nom: 'Légendaire', c: '#F6B73C' },
@@ -1907,7 +1565,7 @@ class Component extends DCLogic {
     const defs = [
       { icone: '💎', nom: 'Cristal de région', n: save.chests.length * 3, r: R[1], desc: 'Trouvé dans les coffres de région, au bout de chaque biome.' },
       { icone: '⭐', nom: 'Étoile du jour', n: daily.rewarded ? 1 : 0, r: R[0], desc: 'Brille quand les 3 missions du jour sont accomplies.' },
-      { icone: '🔥', nom: 'Flamme RoxPy', n: save.stage >= 1 ? 1 : 0, r: R[2], desc: 'Souvenir de ta première évolution, dans la forêt enchantée.' },
+      { icone: '🔥', nom: 'Flamme RoxPy', n: save.stage >= 1 ? 1 : 0, r: R[2], desc: 'Souvenir de ta première évolution, au sommet de la montagne.' },
       { icone: '🌙', nom: 'Fragment lunaire', n: save.stage >= 2 ? 1 : 0, r: R[3], desc: 'Éclat de la nuit où le renard est devenu argenté.' },
       { icone: '👑', nom: 'Couronne des Anciens', n: save.badges.length >= 35 ? 1 : 0, r: R[4], desc: 'Réservée à ceux qui ont conquis les 35 zones.' },
     ];
@@ -1921,6 +1579,19 @@ class Component extends DCLogic {
         cardStyle: itemCard(owned),
         iconeStyle: { fontSize: '34px', filter: owned && (d.r.nom === 'Légendaire' || d.r.nom === 'Mythique') ? 'drop-shadow(0 0 10px ' + d.r.c + ')' : 'none' },
         rarStyle: this.rarChip(d.r, owned),
+      };
+    });
+    const W = window.ROXPY;
+    vals.coffres = W.REGIONS.map((r, ri) => {
+      const c = W.coffre(save, ri);
+      return {
+        nom: r.icone + ' ' + r.nom,
+        etat: c.ouvert ? '3 cristaux récupérés' : c.faits + ' / ' + c.total + ' badges',
+        label: c.ouvert ? '✓ Ouvert' : c.pret ? '🎁 Ouvrir le coffre' : '🔒 Fermé', off: !c.pret, onClick: () => this.openChest(ri),
+        btn: { padding: '10px 14px', borderRadius: '11px', border: 'none', width: '100%', fontSize: '13px', fontWeight: 800, cursor: 'pointer', opacity: 1,
+          background: c.pret ? 'linear-gradient(135deg,#FF8A1E,#F6B73C)' : 'rgba(10,16,32,.72)', color: c.pret ? '#1a130b' : '#dbe4f2' },
+        style: { borderRadius: '16px', padding: '16px', color: '#fff', backgroundImage: 'linear-gradient(180deg, rgba(8,13,26,.4), rgba(8,13,26,.72)), url(' + r.src + ')', backgroundSize: '900px auto', backgroundPosition: r.cadrage,
+          boxShadow: c.pret ? '0 0 0 2px #F6B73C, 0 0 24px rgba(246,183,60,.4)' : 'none' },
       };
     });
     vals.badgesFull = zones.map(z => {
@@ -1955,13 +1626,14 @@ class Component extends DCLogic {
     if (!q.order.length) return { quizRunning: false, quizFinished: false };
     const need = Math.ceil(z.quiz.length * 2 / 3);
     if (q.done) {
-      const passed = q.score >= need;
+      const passed = q.score >= need, dn = this.state.save.done;
+      const reste = z.ex.map((_, i) => i).filter(i => !dn[z.id + ':' + i]).map(i => 'l’exercice ' + (i + 1)).concat(dn[z.id + ':boss'] ? [] : ['le boss']);
       return {
         quizRunning: false, quizFinished: true,
         quizResIcone: passed ? '🏅' : '🌧️',
         quizResTitre: q.score + ' / ' + q.order.length + (passed ? ' — quiz validé !' : ''),
-        quizResTexte: passed ? 'Bien joué ! Il te faut aussi tous les exercices et le boss pour décrocher le badge de la zone.' : ('Il faut au moins ' + need + ' bonnes réponses. Les questions changent à chaque tentative — relis la leçon et retente !'),
-        quizRetryLabel: passed ? '↺ Refaire le quiz' : '🎲 Nouvelles questions',
+        quizResTexte: passed ? (this.state.save.badges.includes(z.id) ? 'Bien joué ! Le badge de cette zone est à toi.' : 'Bien joué ! Termine aussi ' + reste.join(', ') + ' pour décrocher le badge.') : ('Il faut au moins ' + need + ' bonnes réponses. L’ordre des questions change à chaque tentative — relis la leçon et retente !'),
+        quizRetryLabel: passed ? '↺ Refaire le quiz' : '🎲 Retenter le quiz',
         onQuizRetry: () => this.setState({ quiz: { idx: 0, sel: -1, answered: false, score: 0, done: false, order: this.buildQuizOrder(z) } }),
       };
     }
@@ -1982,11 +1654,11 @@ class Component extends DCLogic {
 
   renderVals() {
     const { save, zones, regions } = this.state;
-    if (!save || !zones.length) return { isBooting: true, isPlacement: false, isApp: false, cineOn: false, introGate: !!this.state.introGate, bootError: this.state.bootError || '' };
+    if (!save || !zones.length) return { isBooting: true, isPlacement: false, isApp: false, introGate: !!this.state.introGate, bootError: this.state.bootError || '' };
 
     const nom = (save.nom && save.nom.trim()) || this.props.Nom || 'Pixel';
     const stage = save.stage;
-    const foxes = ['assets/fox1.png', 'assets/fox2.png', 'assets/fox3.png'];
+    const foxes = ['assets/fox1.webp', 'assets/fox2.webp', 'assets/fox3.webp'];
     const stadeNoms = ['Renardeau', 'Renard', 'Renard argenté'];
     const pyReady = this.state.pyStatus === 'prêt';
 
@@ -1996,29 +1668,29 @@ class Component extends DCLogic {
       isApp: save.placement,
       introGate: !!this.state.introGate,
       nomAffiche: nom,
-      streak: save.streak, xp: save.xp,
+      streak: [this.dayKey(0), this.dayKey(-86400000)].includes(save.lastDay) ? save.streak : 0, xp: save.xp,
       niveau: Math.floor(save.xp / 150) + 1,
       xpDansNiveau: save.xp % 150,
       xpBarStyle: { width: ((save.xp % 150) / 150 * 100) + '%', height: '100%', background: 'var(--accent)', borderRadius: '99px', transition: 'width .5s' },
       badgesCount: save.badges.length,
       themeIcon: save.theme === 'dark' ? '☀️' : '🌙',
       onToggleTheme: () => { const t = save.theme === 'dark' ? 'light' : 'dark'; this.mutSave(s => { s.theme = t; }); this.applyTheme(t); },
-      onGoHome: () => { this.keys = {}; this._spawnAt = performance.now(); this.setState({ screen: 'accueil', outLines: [], runErr: '', success: false }); },
+      onGoHome: () => this.goHome(),
       soundIcon: save.sound === false ? '🔇' : '🔊',
       onToggleSound: () => { this.mutSave(s => { s.sound = s.sound === false; }); if (save.sound === false) this.sfx('success'); },
-      pyStatusText: this.state.pyStatus === 'prêt' ? '🐍 python prêt' : this.state.pyStatus === 'erreur' ? '🐍 hors ligne' : '🐍 chargement…',
-      pyChipStyle: { background: pyReady ? 'var(--green-soft)' : 'var(--card2)', color: pyReady ? 'var(--green)' : 'var(--muted)', border: '1px solid var(--border)', padding: '6px 12px', borderRadius: '99px' },
+      pyStatusText: pyReady ? '🐍 Python prêt' : this.state.pyStatus === 'erreur' ? '🐍 Réessayer' : '🐍 Chargement…',
+      pyTitle: pyReady ? 'Python tourne dans ton navigateur' : this.state.pyStatus === 'erreur' ? 'Python n’a pas pu se charger (connexion ?). Clique pour réessayer.' : 'Python se télécharge, quelques secondes…',
+      onPyRetry: () => { if (this.state.pyStatus === 'erreur') this.loadPython(); },
+      pyChipStyle: { background: pyReady ? 'var(--green-soft)' : 'var(--card2)', color: pyReady ? 'var(--green)' : this.state.pyStatus === 'erreur' ? 'var(--accent-ink)' : 'var(--muted)', border: '1px solid var(--border)', padding: '6px 12px', borderRadius: '99px', fontSize: 'inherit', fontWeight: 800, cursor: this.state.pyStatus === 'erreur' ? 'pointer' : 'default' },
       isAccueil: this.state.screen === 'accueil',
       isZone: this.state.screen === 'zone',
       isSac: this.state.screen === 'sac',
-      onGoSac: () => { this.keys = {}; this.setState({ screen: 'sac' }); },
+      onGoSac: () => { this.goHome(); this.setState({ screen: 'sac' }); },
       avatarSrc: foxes[stage],
       avatarImgRef: (el) => { if (el && el.getAttribute('src') !== foxes[stage]) el.setAttribute('src', foxes[stage]); },
       stadeNom: stadeNoms[stage],
       canReplay: stage >= 1,
       onReplay: () => this.playVideos((stage >= 2 ? [13, 14] : [2, 5]).map(v => this.vid(v))),
-      cineOn: false,
-      mapRef: (el) => { this.canvas = el; },
       videoOn: !!this.state.video,
       videoCount: this.state.video && this.state.video.list.length > 1 ? (this.state.video.i + 1) + ' / ' + this.state.video.list.length : '',
       videoRef: (el) => {
@@ -2045,20 +1717,21 @@ class Component extends DCLogic {
             el.onwaiting = armStall;
             const tryPlay = () => {
               const p = el.play();
-              if (p && p.catch) p.catch(() => { el.muted = true; el.play().catch(() => {}); });
+              if (p && p.catch) p.catch((err) => { if (err && err.name === 'AbortError') return; el.muted = true; this.setState({ videoMuet: true }); el.play().catch(() => {}); });
             };
             tryPlay();
             armStall();
           }
         }
       },
+      videoMuet: !!this.state.videoMuet,
+      onVideoSon: () => { if (this._video) this._video.muted = false; this.setState({ videoMuet: false }); },
       videoCanSkip: !(this.state.video && this.state.video.noSkip),
       creditsOn: !!this.state.credits,
       onCreditsClose: () => this.setState({ credits: null }),
       onVideoEnded: () => this.videoNext(),
       onVideoSkip: () => { if (this.state.video && this.state.video.noSkip) return; this.videoNext(); },
       onVideoTogglePlay: () => { const el = this._video; if (el) { el.paused ? el.play() : el.pause(); } },
-      onMapClick: (e) => this.mapClick(e),
     };
 
     // responsive
@@ -2084,11 +1757,13 @@ class Component extends DCLogic {
     vals.nomInput = this.state.nomDraft != null ? this.state.nomDraft : (save.nom || '');
     vals.onNomInput = (e) => { const v = e.target.value; this.setState({ nomDraft: v }); this.mutSave(s => { s.nom = v; }); };
     vals.onReset = () => {
-      if (!window.confirm('Recommencer à zéro ? Toute ta progression (badges, niveaux, évolution) sera effacée.')) return;
+      this.setState({ modal: { icone: '🔄', danger: true, sur: 'Attention', titre: 'Recommencer à zéro ?', texte: 'Badges, niveaux, code et évolution seront effacés. C’est définitif.', ok: 'Tout effacer', non: 'Annuler', onOk: () => reset() } });
+    };
+    const reset = () => {
+      this._draft = null;
       try { localStorage.removeItem('roxpy_v1'); localStorage.removeItem('roxpy_v1_sig'); localStorage.removeItem('pyrenard_v1'); } catch (e) {}
       const fresh = { theme: save.theme || 'light', placement: false, unlocked: 1, xp: 0, streak: 0, lastDay: '', stage: 0, done: {}, quiz: {}, badges: [], codes: {}, pos: null, chests: [], cine: {}, nom: '' };
       this.persist(fresh);
-      this.game = null;
       this.setState({ save: fresh, screen: 'accueil', nomDraft: '', pl: { mode: 'intro' }, zoneId: null, introGate: true });
       // rejoue la cinématique d'ouverture (1.mp4) puis révèle l'écran de choix
       this._introSafety = setTimeout(() => this.setState({ introGate: false }), 8000);
@@ -2127,7 +1802,7 @@ class Component extends DCLogic {
       padding: '8px 15px', borderRadius: '99px', fontSize: '13px', fontWeight: 800, cursor: 'pointer', fontFamily: "'Poppins',sans-serif",
       border: '2px solid ' + (active ? 'var(--accent)' : 'var(--border)'),
       background: active ? 'var(--accent-soft)' : 'var(--card2)',
-      color: active ? 'var(--accent)' : 'var(--muted)',
+      color: active ? 'var(--accent-ink)' : 'var(--muted)',
     });
     vals.navMondeStyle = navBtn(this.state.screen === 'accueil');
     vals.navSacStyle = navBtn(this.state.screen === 'sac');
@@ -2166,45 +1841,77 @@ class Component extends DCLogic {
 
     // stats monde
     vals.zonesFinies = save.badges.length;
-    const frontierNode = zones.find(z => z.id === Math.min(35, save.unlocked));
-    vals.regionActuelle = frontierNode ? regions[frontierNode.region].nom : '';
+    // bandeau « continuer »
+    const W = window.ROXPY;
+    const curId = W.zoneCourante(save);
+    {
+      const z = zones.find(x => x.id === (curId || 35)), r = W.regionDe(z.id);
+      const pas = z.ex.map((_, i) => ['Exercice ' + (i + 1), String(i + 1), !!save.done[z.id + ':' + i]])
+        .concat([['Boss', '⭐', !!save.done[z.id + ':boss']], ['Quiz', '?', this.quizOk(z)]]);
+      const n = pas.filter(p => p[2]).length;
+      vals.heroPas = pas.map(([nom, face, ok]) => ({ nom: nom + (ok ? ' : réussi' : ''), face: ok ? '✓' : face, style: {
+        width: '26px', height: '26px', borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: '12px', fontWeight: 800,
+        background: ok ? '#3f8a55' : 'rgba(10,16,32,.6)', border: '2px solid ' + (ok ? '#8fdba4' : 'rgba(255,255,255,.4)'), color: '#fff',
+      } }));
+      vals.heroSur = curId ? r.icone + ' ' + r.nom + ' · Zone ' + z.id : '👑 Monde conquis';
+      vals.heroTitre = curId ? z.icone + ' ' + z.titre : 'Tu as les 35 badges !';
+      vals.heroTexte = !curId ? 'Rejoue la zone de ton choix' : n ? n + ' étape' + (n > 1 ? 's' : '') + ' sur ' + pas.length : 'leçon, code et quiz';
+      vals.heroBtn = !curId ? '👑 Rejouer la finale' : n ? '▶ Continuer' : save.badges.length ? '▶ Commencer la zone' : '▶ Commencer l’aventure';
+      vals.onHero = () => this.openZone(z.id);
+      vals.heroStyle = {
+        position: 'relative', borderRadius: '18px', padding: '22px 24px', color: '#fff', boxShadow: 'var(--shadow)',
+        display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap',
+        backgroundImage: 'linear-gradient(90deg, rgba(8,13,26,.9), rgba(8,13,26,.62) 55%, rgba(8,13,26,.3)), url(' + r.src + ')',
+        backgroundSize: 'max(150%, 1500px) auto', backgroundPosition: r.cadrage,
+      };
+    }
+    vals.sacBadge = W.coffresPrets(save) ? ' 🎁' : '';
 
     // repl
     vals.replLines = this.state.repl;
     vals.replIn = this.state.replIn;
     vals.onReplChange = (e) => this.setState({ replIn: e.target.value });
-    vals.onReplKey = (e) => { if (e.key === 'Enter') this.replRun(); };
+    vals.onReplKey = (e) => {
+      if (e.key === 'Enter') { this.replRun(); return; }
+      // flèches haut / bas : commandes précédentes, comme dans un vrai terminal
+      if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && this._cmds) {
+        e.preventDefault();
+        this._cmdI = Math.max(0, Math.min(this._cmds.length, this._cmdI + (e.key === 'ArrowUp' ? -1 : 1)));
+        this.setState({ replIn: this._cmds[this._cmdI] || '' });
+      }
+    };
+    vals.replRef = (el) => { if (el && this._replN !== this.state.repl) { this._replN = this.state.repl; el.scrollTop = el.scrollHeight; } };
     vals.replPlaceholder = pyReady ? 'print("Glap !")' : 'Python se réveille…';
 
-    // repères sur la mini carte du monde (mêmes positions que RoxPy Carte du Monde.dc.html)
-    {
-      const nodesDef = [
-        { id: 1, x: 10.2, y: 35.4 }, { id: 2, x: 19.7, y: 41.2 }, { id: 3, x: 30.7, y: 39.3 }, { id: 4, x: 36.0, y: 43.0 }, { id: 5, x: 41.5, y: 37.4 }, { id: 6, x: 45.0, y: 31.0 }, { id: 7, x: 48.5, y: 26.0 },
-        { id: 8, x: 51.2, y: 30.5 }, { id: 9, x: 58.7, y: 35.6 }, { id: 10, x: 67.4, y: 40.4 }, { id: 11, x: 78.4, y: 42.8 }, { id: 12, x: 84.5, y: 36.5 }, { id: 13, x: 89.5, y: 29.5 }, { id: 14, x: 93.5, y: 37.0 }, { id: 15, x: 90.0, y: 45.0 },
-        { id: 16, x: 6.7, y: 80.6 }, { id: 17, x: 15.8, y: 81.2 }, { id: 18, x: 26.8, y: 78.6 }, { id: 19, x: 34.3, y: 75.1 }, { id: 20, x: 39.5, y: 69.0 }, { id: 21, x: 43.5, y: 62.5 }, { id: 22, x: 47.0, y: 56.0 },
-        { id: 23, x: 52.0, y: 60.5 }, { id: 24, x: 56.5, y: 67.5 }, { id: 25, x: 51.0, y: 74.5 }, { id: 26, x: 56.6, y: 80.4 }, { id: 27, x: 62.0, y: 87.0 }, { id: 28, x: 66.8, y: 77.0 },
-        { id: 29, x: 74.5, y: 71.5 }, { id: 30, x: 79.5, y: 64.5 }, { id: 31, x: 85.0, y: 58.5 }, { id: 32, x: 92.0, y: 57.0 }, { id: 33, x: 96.5, y: 62.5 }, { id: 34, x: 96.0, y: 71.5 }, { id: 35, x: 88.7, y: 77.5 },
-      ];
-      const colors = { done: ['#73C088', '#4d8f60'], current: ['#F6B73C', '#a9791d'], todo: ['#5DADE2', '#356f96'] };
-      let curId = save.unlocked;
-      for (let z = 1; z <= save.unlocked; z++) { if (!save.badges.includes(z)) { curId = z; break; } }
-      vals.mondeNodes = nodesDef.map(n => {
-        const st = save.badges.includes(n.id) ? 'done' : (n.id === curId ? 'current' : 'todo');
-        const [bg, border] = colors[st];
-        return { id: n.id, xPct: n.x + '%', yPct: n.y + '%', size: (st === 'current' ? '24px' : '18px'), bg, border };
-      });
-    }
+    // pastilles sur la mini carte (positions partagées avec les autres cartes)
+    const phone = !!this.state.phone;
+    vals.mapAide = phone ? 'Touche la carte pour l’explorer en grand' : 'Clique sur un numéro pour ouvrir sa zone';
+    vals.mondeNodes = W.OVERVIEW.nodes.map(([id, x, y]) => {
+      const st = W.statut(save, id), z = zones.find(q => q.id === id);
+      return {
+        face: st === 'done' ? '✓' : String(id), titre: 'Zone ' + id + ' · ' + z.titre + (st === 'done' ? ' (badge gagné)' : ''), tab: phone ? -1 : 0,
+        onClick: () => this.openZone(id),
+        style: {
+          left: x + '%', top: y + '%', width: W.OVERVIEW.taille + '%', background: W.fondPastille(st),
+          border: 'max(1.5px, .34cqw) solid ' + W.STATUTS[st].anneau, boxSizing: 'border-box', fontSize: '2.1cqw',
+          boxShadow: '0 2px 8px rgba(0,0,0,.5)', animation: st === 'current' ? 'nodePulse 1.8s ease-in-out infinite' : 'none',
+          pointerEvents: phone ? 'none' : 'auto', zIndex: st === 'current' ? 3 : 2,
+        },
+      };
+    });
 
     // évolution + badges + récompense
     const thumb = (active) => ({ width: '48px', height: '48px', borderRadius: '50%', overflow: 'hidden', border: '2.5px solid ' + (active ? 'var(--accent)' : 'var(--border)'), opacity: active ? 1 : .45, filter: active ? 'none' : 'grayscale(.7)' });
     vals.evo1Style = thumb(stage >= 0);
     vals.evo2Style = thumb(stage >= 1);
     vals.evo3Style = thumb(stage >= 2);
-    const nb = save.badges.length;
-    let evoTarget = stage === 0 ? 10 : stage === 1 ? 22 : null;
-    vals.evoText = evoTarget === null ? 'Forme finale atteinte ✨' : ('Badges : ' + nb + ' / ' + evoTarget + ' avant l\u2019évolution');
-    const evoBase = stage === 1 ? 10 : 0;
-    vals.evoBarStyle = { width: (evoTarget === null ? 100 : Math.min(100, (nb - evoBase) / (evoTarget - evoBase) * 100)) + '%', height: '100%', background: 'linear-gradient(90deg, var(--accent), var(--gold))', borderRadius: '99px', transition: 'width .5s' };
+    // l'évolution se déclenche avec le badge de la zone 15 (Renard) puis 22 (Renard argenté)
+    const evoZone = stage === 0 ? 15 : stage === 1 ? 22 : null;
+    const evoDeb = stage === 1 ? 16 : 1;
+    const evoFaits = evoZone ? save.badges.filter(b => b >= evoDeb && b <= evoZone).length : 0;
+    const evoTotal = evoZone ? evoZone - evoDeb + 1 : 1;
+    vals.evoText = evoZone === null ? 'Forme finale atteinte ✨' : 'Badges des zones ' + evoDeb + ' à ' + evoZone + ' : ' + evoFaits + ' / ' + evoTotal;
+    vals.evoBarStyle = { width: (evoZone === null ? 100 : evoFaits / evoTotal * 100) + '%', height: '100%', background: 'linear-gradient(90deg, var(--accent), var(--gold))', borderRadius: '99px', transition: 'width .5s' };
 
     vals.badgesList = zones.map(z => {
       const earned = save.badges.includes(z.id);
@@ -2221,31 +1928,31 @@ class Component extends DCLogic {
     // inventaire
     if (this.state.screen === 'sac') this.sacVals(vals, save, zones, daily);
 
-    if (evoTarget !== null) {
+    if (evoZone !== null) {
       vals.recompenseIcone = stage === 0 ? '🦊' : '🌙';
-      vals.recompenseTexte = 'Encore ' + (evoTarget - nb) + ' badge' + (evoTarget - nb > 1 ? 's' : '') + (stage === 0 ? ' et ton renardeau évoluera en Renard !' : ' et ton renard deviendra le légendaire Renard argenté !');
+      vals.recompenseTexte = 'Gagne le badge de la zone ' + evoZone + (stage === 0 ? ' et ton renardeau évoluera en Renard !' : ' et ton renard deviendra le légendaire Renard argenté !');
     } else {
       vals.recompenseIcone = '👑';
-      vals.recompenseTexte = 'Forme légendaire atteinte. Termine les 30 badges pour la gloire éternelle !';
+      vals.recompenseTexte = save.badges.length >= 35 ? 'Les 35 badges sont à toi. Gloire éternelle !' : 'Forme légendaire atteinte. Décroche les 35 badges pour la Couronne des Anciens !';
     }
 
     // zone
     if (this.state.screen === 'zone' && this.state.zoneId) {
       const z = this.zone();
       vals.zId = z.id; vals.zTitre = z.titre; vals.zIcone = z.icone;
-      const regBanners = ['deco_village', save.theme === 'dark' ? 'deco_foret_nuit' : 'deco_foret_jour', 'deco_automne', 'deco_montagne', 'deco_sommet'];
-      vals.zRegionNom = regions[z.region] ? regions[z.region].icone + ' ' + regions[z.region].nom : '';
+      const reg = W.regionDe(z.id);
+      vals.zRegionNom = reg.icone + ' ' + reg.nom;
       vals.zBannerStyle = {
-        borderRadius: '18px', padding: '20px 22px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '14px', boxShadow: 'var(--shadow)', flexWrap: 'wrap',
-        backgroundImage: 'linear-gradient(90deg, rgba(10,14,26,.8), rgba(10,14,26,.42)), url(assets/' + regBanners[z.region] + '.png)',
-        backgroundSize: 'cover', backgroundPosition: 'center 38%',
+        borderRadius: '18px', padding: '26px 24px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow)', flexWrap: 'wrap',
+        backgroundImage: 'linear-gradient(90deg, rgba(8,13,26,.88), rgba(8,13,26,.5) 60%, rgba(8,13,26,.55)), url(' + reg.src + ')',
+        backgroundSize: 'max(150%, 1500px) auto', backgroundPosition: reg.cadrage,
       };
       const hasBadge = save.badges.includes(z.id);
       vals.zBadgeChipText = hasBadge ? '🏅 Badge obtenu' : '🏅 Badge : exercices + boss + quiz';
       vals.zBadgeChipStyle = { fontSize: '11.5px', fontWeight: 800, padding: '6px 12px', borderRadius: '99px', background: hasBadge ? 'var(--green-soft)' : 'var(--card2)', color: hasBadge ? 'var(--green)' : 'var(--muted)', border: '1px solid ' + (hasBadge ? 'var(--green)' : 'var(--border)') };
       const doneCount = z.ex.filter((_, i) => save.done[z.id + ':' + i]).length + (save.done[z.id + ':boss'] ? 1 : 0);
       vals.zProgres = doneCount + ' / ' + (z.ex.length + 1) + ' épreuves · quiz ' + ((save.quiz[z.id] || 0) >= Math.ceil(z.quiz.length * 2 / 3) ? '✓' : '—');
-      vals.leconBlocs = z.lecon.map(bl => ({ isCode: bl[0] === 'c', isP: bl[0] === 'p', text: bl[1] }));
+      vals.leconBlocs = z.lecon.map(bl => ({ isCode: bl[0] === 'c', isP: bl[0] === 'p', ref: (el) => bl[0] === 'c' ? this.paint(el, bl[1]) : this.prose(el, bl[1]) }));
       vals.zoneGridStyle = this.state.narrow
         ? { display: 'flex', flexDirection: 'column', gap: '18px' }
         : { display: 'grid', gridTemplateColumns: '400px minmax(0,1fr)', gap: '18px', alignItems: 'start' };
@@ -2260,7 +1967,7 @@ class Component extends DCLogic {
         padding: '10px 16px', borderRadius: '99px', fontSize: '13px', fontWeight: 800, cursor: 'pointer', fontFamily: "'Poppins',sans-serif",
         border: '2px solid ' + (active ? 'var(--accent)' : 'var(--border)'),
         background: active ? 'var(--accent-soft)' : 'var(--card)',
-        color: done ? 'var(--green)' : active ? 'var(--accent)' : 'var(--muted)',
+        color: done ? 'var(--green)' : active ? 'var(--accent-ink)' : 'var(--muted)',
       });
       const tabs = z.ex.map((ex, i) => ({
         label: (save.done[z.id + ':' + i] ? '✓ ' : '') + 'Exercice ' + (i + 1),
@@ -2281,21 +1988,35 @@ class Component extends DCLogic {
         const isBoss = this.state.tab === 'boss';
         vals.exTitre = (isBoss ? '⭐ Boss : ' : '') + ex.t;
         vals.exXpLabel = isBoss ? '+40 XP' : '+20 XP';
-        vals.exPrompt = ex.p;
+        vals.promptRef = (el) => this.prose(el, ex.p);
         vals.exDone = !!save.done[key];
         vals.editorValue = this.state.code;
-        const nLines = (this.state.code || '').split('\n').length;
-        vals.lineNumbers = Array.from({ length: Math.max(nLines, 1) }, (_, i) => i + 1).join('\n');
-        vals.gutterRef = (el) => { this._gutter = el; };
-        vals.onEditorScroll = (e) => { if (this._gutter) this._gutter.scrollTop = e.target.scrollTop; };
-        vals.onEditorChange = (e) => { this._ta = e.target; this.setState({ code: e.target.value }); this.updateAc(e.target.value, e.target.selectionStart); };
+        const bad = this.state.runErr ? this.state.errLine : 0;
+        vals.gutterRef = (el) => {
+          this._gutter = el; if (!el) return;
+          const n = (this.state.code || '').split('\n').length, cle = n + ':' + bad;
+          if (el.__cle === cle) return;
+          el.__cle = cle;
+          el.replaceChildren(...Array.from({ length: n }, (_, i) => { const d = document.createElement('i'); d.textContent = i + 1; if (i + 1 === bad) d.className = 'bad'; return d; }));
+          if (this._ta) el.scrollTop = this._ta.scrollTop;
+        };
+        // un saut de ligne final garde la même hauteur que la zone de saisie
+        vals.hlRef = (el) => { this._hl = el; this.paint(el, (this.state.code || '') + '\n'); if (el && this._ta) { el.scrollTop = this._ta.scrollTop; el.scrollLeft = this._ta.scrollLeft; } };
+        vals.taRef = (el) => { this._ta = el; };
+        vals.onEditorScroll = (e) => {
+          const t = e.target;
+          if (this._gutter) this._gutter.scrollTop = t.scrollTop;
+          if (this._hl) { this._hl.scrollTop = t.scrollTop; this._hl.scrollLeft = t.scrollLeft; }
+        };
+        vals.onEditorBlur = () => { this.flushDraft(); };
+        vals.onEditorChange = (e) => { this._ta = e.target; this.setCode(e.target.value); this.updateAc(e.target.value, e.target.selectionStart); };
         vals.onEditorKey = (e) => this.editorKey(e);
         vals.acVisible = this.state.acList.length > 0;
         const acSel = Math.max(0, Math.min(this.state.acList.length - 1, this.state.acIndex || 0));
         vals.acList = this.state.acList.map((w, i) => ({
           text: w,
           onClick: () => this.acInsert(w),
-          style: { padding: '4px 11px', borderRadius: '8px', border: '1px solid ' + (i === acSel ? 'var(--accent)' : 'var(--border)'), background: i === acSel ? 'var(--accent-soft)' : 'var(--card2)', color: i === acSel ? 'var(--accent)' : 'var(--muted)', fontFamily: "'JetBrains Mono',monospace", fontSize: '12px', fontWeight: 600, cursor: 'pointer' },
+          style: { padding: '4px 11px', borderRadius: '8px', border: '1px solid ' + (i === acSel ? 'var(--accent)' : 'var(--border)'), background: i === acSel ? 'var(--accent-soft)' : 'var(--card2)', color: i === acSel ? 'var(--accent-ink)' : 'var(--muted)', fontFamily: "'JetBrains Mono',monospace", fontSize: '12px', fontWeight: 600, cursor: 'pointer' },
         }));
         vals.onRun = () => this.run(false);
         vals.onValidate = () => this.run(true);
@@ -2309,12 +2030,12 @@ class Component extends DCLogic {
         vals.solBtnVisible = (att >= 3 || nh >= ex.hints.length) && !(this.state.solShown || {})[key];
         vals.onShowSol = () => { const sd = Object.assign({}, this.state.solShown); sd[key] = true; this.setState({ solShown: sd }); };
         vals.solShown = !!(this.state.solShown || {})[key];
-        vals.solutionText = ex.sol;
+        vals.solRef = (el) => this.paint(el, ex.sol);
         const expl = ex.explain || (ex.hints && ex.hints.length ? ex.hints.join(' ') : '');
         vals.hasSolExplain = !!expl;
         vals.solExplain = expl;
-        vals.onUseSol = () => this.setState({ code: ex.sol });
-        vals.onResetCode = () => this.setState({ code: ex.starter, outLines: [], runErr: '', success: false, acList: [] });
+        vals.onUseSol = () => this.setCode(ex.sol);
+        vals.onResetCode = () => { this.setCode(ex.starter); this.setState({ outLines: [], runErr: '', success: false, acList: [] }); };
         vals.exSuccess = this.state.success;
         vals.runErr = !!this.state.runErr;
         vals.runErrText = this.state.runErr;
@@ -2325,86 +2046,31 @@ class Component extends DCLogic {
       if (vals.isQuizTab) Object.assign(vals, this.quizVals(z));
     }
 
-    // cinématique (frames du storyboard officiel)
-    if (this.state.cine) {
-      const c = this.state.cine;
-      const to = c.to;
-      const night = to === 2;
-      const color = night ? '#9db8ff' : '#ffb15c';
-      const glow = night ? 'rgba(157,184,255,.45)' : 'rgba(255,177,92,.5)';
-      vals.cineOn = true;
-      vals.cineNight = night;
-      vals.cineBg = night ? 'radial-gradient(circle at 50% 62%, #1b2340, #090b14 75%)' : 'radial-gradient(circle at 50% 62%, #3a2a16, #14100b 75%)';
-      vals.cineColor = color;
-      vals.cineGlow = glow;
-      vals.cinePlaying = !c.end;
-      vals.cineEnded = !!c.end;
-      const caps = night
-        ? ['Le Temple lunaire s\u2019éveille… la neige tombe doucement.', 'Les constellations s\u2019allument, un rayon lunaire descend…', 'Le Renard s\u2019élève, enveloppé d\u2019énergie argentée…', 'Son pelage devient argent, des motifs lumineux apparaissent…', 'Explosion argentée !', '']
-        : ['La Forêt enchantée retient son souffle…', 'Une rune RoxPy s\u2019illumine sous ses pattes…', 'Le renardeau lévite, une énergie dorée monte du sol…', 'Son corps devient une silhouette de lumière…', 'Flash lumineux !', ''];
-      const ph = Math.min(5, c.frame || 0);
-      vals.cineCaption = caps[ph];
-      const bgSrc = night ? 'assets/maps/lunar-temple.png' : 'assets/maps/forest.png';
-      vals.cineBgRef = (el) => { if (el && el.getAttribute('src') !== bgSrc) el.setAttribute('src', bgSrc); };
-      const oldD = to === 1 ? 'renardeau' : 'renard';
-      const newD = to === 1 ? 'renard' : 'argente';
-      const foxSrcs = [oldD + '/idle1', oldD + '/idle3', oldD + '/saut2', oldD + '/saut3', oldD + '/saut3', newD + '/victoire' + (to === 1 ? 4 : 5)];
-      const cineFoxSrc = 'assets/sprites/' + foxSrcs[ph] + '.png';
-      vals.cineFoxRef = (el) => { if (el && el.getAttribute('src') !== cineFoxSrc) el.setAttribute('src', cineFoxSrc); };
-      const fbase = { position: 'relative', height: 'min(280px,38vh)', maxWidth: '80vw', objectFit: 'contain', transition: 'transform 1.5s ease, filter 1.4s ease, opacity .5s ease', zIndex: 3 };
-      if (ph === 0) vals.cineFoxStyle = Object.assign({}, fbase, { animation: 'floaty 2.6s ease-in-out infinite', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,.5))' });
-      else if (ph === 1) vals.cineFoxStyle = Object.assign({}, fbase, { filter: 'drop-shadow(0 0 18px ' + glow + ')' });
-      else if (ph === 2) vals.cineFoxStyle = Object.assign({}, fbase, { transform: 'translateY(-52px)', filter: 'drop-shadow(0 0 32px ' + glow + ')' });
-      else if (ph === 3) vals.cineFoxStyle = Object.assign({}, fbase, { transform: 'translateY(-62px) scale(1.06)', filter: 'brightness(3.4) saturate(.08) drop-shadow(0 0 50px ' + glow + ')' });
-      else if (ph === 4) vals.cineFoxStyle = Object.assign({}, fbase, { transform: 'translateY(-62px) scale(1.14)', opacity: 0, filter: 'brightness(4.5)' });
-      else vals.cineFoxStyle = Object.assign({}, fbase, { animation: 'popIn .7s ease both', filter: 'drop-shadow(0 0 36px ' + glow + ')' });
-      const runeOn = ph >= 1 && ph <= 4;
-      vals.cineRuneStyle = {
-        position: 'absolute', bottom: '-26px', left: '50%', width: '320px', height: '320px', marginLeft: '-160px',
-        borderRadius: '50%', border: '3px solid ' + color, boxShadow: '0 0 34px ' + glow + ', inset 0 0 30px ' + glow,
-        transform: 'rotateX(72deg)', opacity: runeOn ? 1 : 0, transition: 'opacity .8s ease',
-        animation: runeOn ? 'runePulse 1.6s ease-in-out infinite' : 'none', zIndex: 1, pointerEvents: 'none',
+    // fenêtre du jeu
+    const mo = this.state.modal;
+    vals.modalOn = !!mo;
+    if (mo) {
+      vals.mIcone = mo.icone; vals.mSur = mo.sur || ''; vals.mTitre = mo.titre; vals.mTexte = mo.texte;
+      vals.mOk = mo.ok; vals.mNon = mo.non || ''; vals.mNonOn = !!mo.non;
+      vals.mFete = !!mo.fete; vals.mFox = !!mo.badge;
+      vals.mCouleur = mo.danger ? '#e0776a' : '#F6B73C';
+      vals.mGlow = mo.danger ? 'rgba(224,119,106,.4)' : 'rgba(246,183,60,.45)';
+      vals.mOkStyle = {
+        padding: '14px', borderRadius: '13px', border: 'none', fontSize: '15px', fontWeight: 800, cursor: 'pointer',
+        background: mo.danger ? '#e0776a' : 'linear-gradient(135deg,#FF8A1E,#F6B73C)', color: '#1a130b',
       };
-      vals.cineRune2Style = {
-        position: 'absolute', bottom: '18px', left: '50%', width: '218px', height: '218px', marginLeft: '-109px',
-        borderRadius: '50%', border: '2px dashed ' + color,
-        opacity: runeOn ? 0.95 : 0, transition: 'opacity .8s ease',
-        animation: runeOn ? 'runeSpin 5s linear infinite' : 'none', zIndex: 1, pointerEvents: 'none',
-      };
-      vals.cineAuraStyle = {
-        position: 'absolute', left: '50%', bottom: '0', width: '380px', height: '380px', marginLeft: '-190px',
-        borderRadius: '50%', background: 'radial-gradient(circle, ' + glow + ', transparent 66%)',
-        opacity: ph >= 2 && ph <= 4 ? 1 : 0, transition: 'opacity 1.2s ease', zIndex: 0, pointerEvents: 'none',
-      };
-      vals.cineBeamStyle = night ? {
-        position: 'absolute', top: '-30vh', left: '50%', width: '110px', marginLeft: '-55px', height: '68vh',
-        background: 'linear-gradient(180deg, rgba(200,216,255,.85), rgba(157,184,255,.14))',
-        transformOrigin: 'top', filter: 'blur(6px)',
-        opacity: runeOn ? 1 : 0, transition: 'opacity 1s ease',
-        animation: runeOn ? 'beamIn 1.4s ease both' : 'none', zIndex: 0, pointerEvents: 'none',
-      } : { display: 'none' };
-      vals.cineFlashStyle = ph === 4 ? { position: 'fixed', inset: 0, background: '#fff', zIndex: 9, animation: 'flashBang 1.7s ease both', pointerEvents: 'none' } : { display: 'none' };
-      vals.cineTitleOn = ph === 5;
-      vals.cineSur = night ? 'GARDIEN DES CONNAISSANCES' : 'NOUVELLE ÉVOLUTION';
-      vals.cineTitle = night ? 'RENARD ARGENTÉ' : 'RENARD';
-      const chs = night ? ['❄', '✦', '❄', '✧'] : ['🍃', '✦', '🍂', '✧'];
-      vals.cineParts = Array.from({ length: 12 }, (_, i) => ({
-        ch: chs[i % 4],
-        style: {
-          position: 'absolute', left: (6 + (i * 17) % 88) + '%', bottom: (4 + (i * 13) % 26) + '%',
-          fontSize: (13 + (i * 5) % 12) + 'px', color, zIndex: 2, pointerEvents: 'none',
-          opacity: runeOn ? 1 : 0, transition: 'opacity .6s ease',
-          animation: runeOn ? 'partFloat ' + (2.2 + (i % 5) * 0.5) + 's linear ' + (i * 0.33) + 's infinite' : 'none',
-        },
-      }));
-      vals.cineDots = [0, 1, 2, 3, 4, 5].map(i => ({
-        style: { width: '9px', height: '9px', borderRadius: '50%', background: i <= ph ? color : 'rgba(255,255,255,.22)', transition: 'background .3s' },
-      }));
-      vals.onCineSkip = () => { this.stopCineTimer(); this.setState({ cine: { to, frame: 5, end: true } }); };
-      const cineNewSrc = to === 2 ? 'assets/fox3.png' : 'assets/fox2.png';
-      vals.cineNewRef = (el) => { if (el && el.getAttribute('src') !== cineNewSrc) el.setAttribute('src', cineNewSrc); };
-      vals.cineStageName = to === 2 ? 'Renard → Renard argenté' : 'Renardeau → Renard';
-      vals.onCineClose = () => { this.stopCineTimer(); this.setState({ cine: null }); };
+      const foxSrc = 'assets/sprites/' + ['renardeau/saut2', 'renard/victoire4', 'argente/victoire5'][stage] + '.webp';
+      vals.mFoxRef = (el) => { if (el && el.getAttribute('src') !== foxSrc) el.setAttribute('src', foxSrc); };
+      vals.mOkRef = (el) => { if (el && this._moFocus !== mo) { this._moFocus = mo; el.focus({ preventScroll: true }); } };
+      vals.onModalOk = () => this.closeModal(true);
+      vals.onModalNon = () => this.closeModal(false);
+      vals.stopProp = (e) => e.stopPropagation();
+      const cc = ['#FF7A00', '#F6B73C', '#73C088', '#5DADE2', '#A88BFA', '#E76F51'];
+      vals.modalConf = !mo.fete ? [] : Array.from({ length: 34 }, (_, i) => ({ style: {
+        position: 'absolute', top: 0, left: (i * 37 % 100) + '%', width: (6 + i % 4 * 2) + 'px', height: (9 + i % 3 * 3) + 'px',
+        borderRadius: i % 3 ? '2px' : '50%', background: cc[i % 6], pointerEvents: 'none', opacity: 0,
+        animation: 'confRain ' + (2.2 + i % 5 * 0.45) + 's ease-in ' + (i % 9 * 0.16) + 's 2 both',
+      } }));
     }
 
     return vals;

@@ -1,9 +1,10 @@
-// PyRenard — Zones 1 à 13 : La Clairière des Bases + La Forêt des Structures
-export const ZONES_A = [
+// PyRenard — Zones 1 à 13
+window.ROXPY = window.ROXPY || {};
+ROXPY.ZONES_A = [
 {
 id: 1, titre: "Premiers pas", icone: "🌱", region: 0,
 lecon: [
-["p","Bienvenue dans la Clairière des Bases ! En Python, on affiche du texte avec la fonction print(). Tout ce qui est entre guillemets est une chaîne de caractères."],
+["p","Bienvenue dans la Forêt enchantée ! En Python, on affiche du texte avec la fonction print(). Tout ce qui est entre guillemets est une chaîne de caractères."],
 ["c","print(\"Bonjour !\")\nprint('Les guillemets simples marchent aussi')"],
 ["p","Les lignes qui commencent par # sont des commentaires : Python les ignore. Elles servent à expliquer ton code."],
 ["c","# Ceci est un commentaire\nprint(\"Le renard te salue\")  # commentaire en fin de ligne"]
@@ -218,7 +219,7 @@ sol:"p = 22\nif p < 5:\n    print(\"Trop légère\")\nelif p <= 15:\n    print(\
 {
 id: 8, titre: "Listes", icone: "📋", region: 1,
 lecon: [
-["p","Bienvenue dans la Forêt des Structures ! Une liste rassemble plusieurs valeurs ordonnées entre crochets. On accède aux éléments par leur indice (qui commence à 0 !)."],
+["p","Bienvenue dans la Montagne enneigée ! Une liste rassemble plusieurs valeurs ordonnées entre crochets. On accède aux éléments par leur indice (qui commence à 0 !)."],
 ["c","proies = [\"souris\", \"lapin\", \"mulot\"]\nprint(proies[0])     # souris\nprint(len(proies))   # 3"],
 ["p","Les listes sont modifiables : .append(x) ajoute à la fin, .remove(x) enlève, .insert(i, x) insère. sorted(), min(), max(), sum() travaillent sur les listes."],
 ["c","proies.append(\"grenouille\")\nproies.remove(\"lapin\")\nprint(proies)   # ['souris', 'mulot', 'grenouille']"]

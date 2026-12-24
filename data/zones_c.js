@@ -1,5 +1,6 @@
-// PyRenard — Zones 25 à 35 : Montagne des Objets (fin) + Sommet Légendaire
-export const ZONES_C = [
+// PyRenard — Zones 25 à 35
+window.ROXPY = window.ROXPY || {};
+ROXPY.ZONES_C = [
 {
 id: 25, titre: "Fichiers", icone: "📄", region: 3,
 lecon: [
@@ -123,7 +124,7 @@ sol:"import random\nrandom.seed(42)\nlancers = [random.randint(1, 6) for _ in ra
 {
 id: 29, titre: "Expressions régulières", icone: "🔍", region: 4,
 lecon: [
-["p","Bienvenue au Sommet Légendaire ! Les regex (module re) cherchent des MOTIFS dans du texte. re.findall(motif, texte) renvoie toutes les correspondances."],
+["p","Bienvenue au Sanctuaire RoxPy ! Les regex (module re) cherchent des MOTIFS dans du texte. re.findall(motif, texte) renvoie toutes les correspondances."],
 ["c","import re\ntexte = \"Pixel a 3 ans et 150 XP\"\nnombres = re.findall(r\"\\d+\", texte)\nprint(nombres)   # ['3', '150']"],
 ["p","Motifs de base : \\d chiffre, \\w lettre/chiffre, . n'importe quoi, + une ou plusieurs fois, * zéro ou plus, ^ début, $ fin. re.sub(motif, remplacement, texte) remplace."]
 ],
@@ -336,7 +337,7 @@ sol:"def chiffrer(texte, decalage):\n    resultat = \"\"\n    for c in texte:\n 
 // À chaque test, une question est tirée au hasard dans chaque palier (et
 // l'ordre des réponses est mélangé côté jeu), donc le test change à chaque fois.
 // Le score (0-12) reste comparable → zone de départ via zoneDepart().
-export const PLACEMENT = [
+ROXPY.PLACEMENT = [
   // palier 1 — print / bases
   [
     {q:"Que fait print(\"Salut\") ?", opts:["Affiche Salut","Crée une variable Salut","Rien"], a:0},
@@ -412,7 +413,7 @@ export const PLACEMENT = [
 ];
 
 // score (0-12) → dernière zone débloquée
-export function zoneDepart(score) {
+ROXPY.zoneDepart = function zoneDepart(score) {
   if (score <= 2) return 1;
   if (score <= 4) return 5;
   if (score <= 6) return 8;
@@ -420,12 +421,4 @@ export function zoneDepart(score) {
   if (score <= 10) return 20;
   if (score === 11) return 25;
   return 29;
-}
-
-export const REGIONS = [
-  { nom: "La Clairière des Bases", icone: "🌿" },
-  { nom: "La Forêt des Structures", icone: "🌲" },
-  { nom: "Les Collines des Fonctions", icone: "⛰️" },
-  { nom: "La Montagne des Objets", icone: "🏔️" },
-  { nom: "Le Sommet Légendaire", icone: "✨" }
-];
+};

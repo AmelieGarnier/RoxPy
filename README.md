@@ -19,8 +19,9 @@ Tu incarnes un renardeau curieux qui part explorer un monde magique. À chaque z
 2. Au premier lancement, choisis ton point de départ :
    - **🌱 Je débute** — tu commences à la zone 1 ;
    - **🎓 J'ai des bases** — un petit test de 12 questions estime ton niveau et débloque directement les bonnes zones.
-3. Déplace ton renard sur la carte, entre dans une zone et suis les 3 étapes : **leçon → exercices de code → quiz**. Certaines zones cachent un boss ou un coffre !
+3. Clique sur **Continuer** (ou sur un numéro de la carte) et suis les étapes : **leçon → exercices de code → boss → quiz**. Tout réussir donne le badge de la zone.
 4. **Accès libre** : tu peux ouvrir n’importe quelle zone, même sans avoir terminé les précédentes — un message t’avertit simplement que les leçons d’avant t’aideraient.
+5. **Coffres** : tous les badges d'une région ouvrent son coffre, à récupérer dans le **🎒 Sac**.
 
 Le code Python s'exécute **réellement** dans le navigateur : tu écris, tu testes, tu vois le résultat.
 
@@ -35,9 +36,20 @@ Le code Python s'exécute **réellement** dans le navigateur : tu écris, tu tes
 - 🔮 **Sanctuaire RoxPy** (29-35) — regex, algorithmes, récursivité, générateurs, projet final
 
 Trois façons d'explorer :
-- 🗺️ **La carte du jeu** — déplace ton renard librement (flèches ou clic)
-- 🌍 **La carte du monde** — vue d'ensemble des 35 zones
+- 🗺️ **L'accueil du jeu** — la mini carte : clique sur un numéro pour ouvrir sa zone
+- 🌍 **La carte du monde** — vue d'ensemble des 35 zones, et une vue rapprochée par région
 - 🌄 **Le monde vivant** — balade panoramique dans les décors, région par région
+
+## ⌨️ Dans l'éditeur de code
+
+| Touche | Effet |
+|---|---|
+| `Ctrl` + `Entrée` | Exécuter |
+| `Ctrl` + `Maj` + `Entrée` | Valider |
+| `Tab` / `Maj` + `Tab` | Compléter un mot, décaler le code / revenir en arrière |
+| `Ctrl` + `Z` | Annuler |
+
+(`Cmd` à la place de `Ctrl` sur Mac.) Les erreurs Python sont expliquées en français, et une boucle infinie est arrêtée au bout de quelques secondes au lieu de bloquer la page.
 
 ## 💾 Ta progression
 
@@ -62,7 +74,7 @@ Tu peux réinitialiser ta progression **à tout moment** :
 
 ## 🚀 Jouer en local
 
-Télécharge le projet (bouton **Code → Download ZIP**), décompresse-le et ouvre `index.html` dans ton navigateur. C'est tout !
+Télécharge le projet (bouton **Code → Download ZIP**), décompresse-le et ouvre `index.html` dans ton navigateur. C'est tout ! (Une connexion internet reste nécessaire : Python est téléchargé au lancement.)
 
 ## 📚 Les 35 zones en détail
 

@@ -1,8 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte du monde — RoxPy</title>
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<script src="./data/world.js"></script>
+<script src="./data/zones_a.js"></script>
+<script src="./data/zones_b.js"></script>
+<script src="./data/zones_c.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -19,39 +26,48 @@ a{color:#F6B73C}a:hover{color:#FF7A00}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes chestBounce{0%,88%,100%{transform:translateY(0)}92%{transform:translateY(-5px)}96%{transform:translateY(1px)}}
 @keyframes zoneIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #F6B73C;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.scene{position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:12px 14px}
+.pan{max-width:100%;max-height:100%}
+.pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(246,183,60,.3);border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:800;color:#f2e8d5;white-space:nowrap}
+.lien{text-decoration:none;color:#d7dfec;font-size:12.5px;font-weight:700;padding:10px 12px;border-radius:10px;white-space:nowrap}.lien:hover{background:rgba(255,255,255,.08);color:#F6B73C}
+/* téléphone tenu droit : la carte prend toute la hauteur et se fait glisser du doigt */
+@media(max-width:700px) and (orientation:portrait){.scene{padding:0;place-items:center start;overflow-x:auto;overflow-y:hidden}.pan{max-width:none}.foot-titre,.slogan{display:none!important}.pill{padding:6px 11px;font-size:12px}.hdr{padding:8px 12px!important;gap:6px 10px!important}.lien{padding:9px 8px}}
 </style>
 </helmet>
 
 <div data-screen-label="Carte du monde" style="position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%, #16223c, #0a1020 70%)">
 
   <!-- ═══════ HEADER ROXPY ═══════ -->
-  <header style="display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(10,16,32,.92);border-bottom:1px solid rgba(246,183,60,.22);flex-wrap:wrap;z-index:30">
+  <header class="hdr" style="display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(10,16,32,.92);border-bottom:1px solid rgba(246,183,60,.22);flex-wrap:wrap;z-index:30">
     <a href="RoxPy.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-      <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #FF7A00;box-shadow:0 0 14px rgba(255,122,0,.45)"><img src="assets/fox1.png" alt="RoxPy" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%"></div>
+      <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #FF7A00;box-shadow:0 0 14px rgba(255,122,0,.45)"><img src="assets/fox1.webp" alt="RoxPy" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%"></div>
       <div>
         <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:21px;line-height:1;color:#fff">Rox<span style="color:#FF7A00">Py</span></div>
-        <div style="font-size:8.5px;font-weight:700;letter-spacing:.14em;color:#8d9bb5">APPRENDS · PROGRESSE · ÉVOLUE</div>
+        <div class="slogan" style="font-size:9px;font-weight:700;letter-spacing:.14em;color:#a3b0c8">APPRENDS · PROGRESSE · ÉVOLUE</div>
       </div>
     </a>
     <div style="flex:1"></div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(246,183,60,.3);border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:800;color:#f2e8d5">🔥 Série : {{streak}} j</span>
-      <span style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(246,183,60,.3);border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:800;color:#f2e8d5">🌿 Niveau {{level}}</span>
-      <span style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(246,183,60,.3);border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:800;color:#f2e8d5">⭐ XP {{xp}}</span>
+      <span class="pill">🔥 Série : {{streak}} j</span>
+      <span class="pill">🌿 Niveau {{level}}</span>
+      <span class="pill">⭐ XP {{xp}}</span>
     </div>
     <div style="display:flex;align-items:center;gap:6px">
-      <a href="RoxPy.dc.html#missions" style="text-decoration:none;color:#d7dfec;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px" style-hover="background:rgba(255,255,255,.08);color:#F6B73C">🚩 Missions</a>
-      <a href="RoxPy.dc.html#inventaire" style="text-decoration:none;color:#d7dfec;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px" style-hover="background:rgba(255,255,255,.08);color:#F6B73C">🎒 Inventaire</a>
-      <a href="RoxPy Monde 2.5D.dc.html" style="text-decoration:none;color:#d7dfec;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px" style-hover="background:rgba(255,255,255,.08);color:#F6B73C">🌄 Monde vivant</a>
+      <a href="RoxPy.dc.html#missions" class="lien">🚩 Missions</a>
+      <a href="RoxPy.dc.html#inventaire" class="lien">🎒 Inventaire</a>
+      <a href="RoxPy Monde 2.5D.dc.html" class="lien">🌄 Monde vivant</a>
 
     </div>
   </header>
 
   <!-- ═══════ SCÈNE CARTE ═══════ -->
-  <div style="position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:12px 14px">
+  <div class="scene" ref="{{sceneRef}}">
 
     <div style="{{mapBoxStyle}}">
-      <img ref="{{mapRef}}" src="assets/maps/world-map.png" alt="{{mapAlt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px"></img>
+      <img ref="{{mapRef}}" src="assets/maps/world-map.webp" alt="{{mapAlt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px"></img>
 
       <!-- halo du node actuel -->
       <div style="{{haloStyle}}"></div>
@@ -63,12 +79,12 @@ a{color:#F6B73C}a:hover{color:#FF7A00}
 
       <!-- nodes (pastilles dessinées par-dessus la carte) -->
       <sc-for list="{{nodes}}" as="n" hint-placeholder-count="8">
-        <button onClick="{{n.onClick}}" title="{{n.title}}" style="{{n.style}}" style-hover="{{n.hoverStyle}}">{{n.label}}</button>
+        <button onClick="{{n.onClick}}" title="{{n.title}}" aria-label="{{n.title}}" style="{{n.style}}" style-hover="{{n.hoverStyle}}">{{n.label}}</button>
       </sc-for>
 
       <!-- hotspots de régions (vue monde) -->
       <sc-for list="{{regionSpots}}" as="r" hint-placeholder-count="0">
-        <button onClick="{{r.onClick}}" title="{{r.title}}" style="{{r.style}}" style-hover="outline:2px solid rgba(246,183,60,.65);background:rgba(246,183,60,.1)"></button>
+        <button onClick="{{r.onClick}}" title="{{r.title}}" aria-label="{{r.title}}" style="{{r.style}}" style-hover="outline:2px solid rgba(246,183,60,.65);background:rgba(246,183,60,.1)"></button>
       </sc-for>
 
       <!-- particules -->
@@ -82,8 +98,8 @@ a{color:#F6B73C}a:hover{color:#FF7A00}
 
     <!-- panneau de détail d'un node -->
     <sc-if value="{{detailOn}}" hint-placeholder-val="{{false}}">
-      <div style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,10,20,.55);backdrop-filter:blur(3px);z-index:20" onClick="{{onCloseDetail}}">
-        <div style="width:340px;background:linear-gradient(180deg,#141d33,#0d1424);border:1px solid rgba(246,183,60,.4);border-radius:20px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:popIn .22s ease;text-align:center" onClick="{{stopProp}}">
+      <div style="position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(6,10,20,.6);backdrop-filter:blur(3px);z-index:40" onClick="{{onCloseDetail}}">
+        <div role="dialog" aria-modal="true" aria-label="{{dTitre}}" style="width:340px;max-width:100%;box-sizing:border-box;background:linear-gradient(180deg,#141d33,#0d1424);border:1px solid rgba(246,183,60,.4);border-radius:20px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:popIn .22s ease;text-align:center" onClick="{{stopProp}}">
           <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:{{dBg}};border:2.5px solid {{dColor}};box-shadow:0 0 22px {{dGlow}}">{{dIcone}}</div>
           <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:{{dColor}}">{{dRegion}}</div>
           <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:22px;color:#fff;margin:2px 0 6px">Zone {{dId}} · {{dTitre}}</div>
@@ -98,17 +114,17 @@ a{color:#F6B73C}a:hover{color:#FF7A00}
 
     <!-- toast -->
     <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
-      <div style="position:absolute;top:22px;left:50%;transform:translateX(-50%);background:rgba(10,16,32,.94);border:1px solid rgba(246,183,60,.45);color:#f2e8d5;border-radius:14px;padding:12px 20px;font-size:13px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.5);animation:fadeUp .3s ease;z-index:25">{{toastText}}</div>
+      <div role="status" style="position:fixed;top:90px;left:50%;transform:translateX(-50%);background:rgba(10,16,32,.94);border:1px solid rgba(246,183,60,.45);color:#f2e8d5;border-radius:14px;padding:12px 20px;font-size:13px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.5);animation:fadeUp .3s ease;z-index:25">{{toastText}}</div>
     </sc-if>
   </div>
 
   <!-- ═══════ PANNEAUX BAS ═══════ -->
   <footer style="display:flex;gap:12px;align-items:stretch;padding:10px 18px 14px;z-index:30;flex-wrap:wrap">
-    <div style="display:flex;align-items:center;gap:12px;background:rgba(13,20,36,.92);border:1px solid rgba(246,183,60,.28);border-radius:16px;padding:12px 18px;transition:transform .15s" style-hover="transform:translateY(-2px)">
+    <div class="foot-titre" style="display:flex;align-items:center;gap:12px;background:rgba(13,20,36,.92);border:1px solid rgba(246,183,60,.28);border-radius:16px;padding:12px 18px;transition:transform .15s" style-hover="transform:translateY(-2px)">
       <span style="font-size:24px">🧭</span>
       <div>
         <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:15px;color:#fff">{{footTitle}}</div>
-        <div style="font-size:11.5px;font-weight:700;color:#8d9bb5">{{footSub}}</div>
+        <div style="font-size:11.5px;font-weight:700;color:#a3b0c8">{{footSub}}</div>
       </div>
     </div>
     <div style="flex:1;min-width:220px;display:flex;align-items:center;gap:14px;background:rgba(13,20,36,.92);border:1px solid rgba(246,183,60,.28);border-radius:16px;padding:12px 18px">
@@ -124,10 +140,10 @@ a{color:#F6B73C}a:hover{color:#FF7A00}
       </div>
     </div>
     <button onClick="{{onChest}}" style="display:flex;align-items:center;gap:12px;background:rgba(13,20,36,.92);border:1px solid rgba(246,183,60,.28);border-radius:16px;padding:12px 18px;cursor:pointer;position:relative;transition:transform .15s" style-hover="transform:translateY(-2px);border-color:rgba(246,183,60,.6)">
-      <span style="font-size:24px;display:inline-block;animation:chestBounce 3.4s ease-in-out infinite">🪙</span>
+      <span style="font-size:24px;display:inline-block;animation:chestBounce 3.4s ease-in-out infinite">🎁</span>
       <div style="text-align:left">
         <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:15px;color:#fff">Coffres</div>
-        <div style="font-size:11.5px;font-weight:700;color:#8d9bb5">Récompenses</div>
+        <div style="font-size:11.5px;font-weight:700;color:#a3b0c8">{{chestSub}}</div>
       </div>
       <sc-if value="{{chestBadgeOn}}" hint-placeholder-val="{{true}}">
         <span style="position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#e0472e;color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;border:2px solid #0a1020">{{chestCount}}</span>
@@ -147,94 +163,37 @@ class Component extends DCLogic {
         try { Object.defineProperty(window, k, { value: noop, writable: false, configurable: false }); } catch (e) {}
       }
     }
-    this.zones = [];
-    const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
-    const loadMod = (name) =>
-      import(base + 'data/' + name)
-        .catch(() => import('./data/' + name))
-        .catch(() => fetch(base + 'data/' + name)
-          .then(r => { if (!r.ok) throw new Error(name + ' : HTTP ' + r.status); return r.text(); })
-          .then(txt => {
-            const exports = {};
-            const src = txt
-              .replace(/export\s+const\s+(\w+)\s*=/g, 'exports.$1 =')
-              .replace(/export\s+function\s+(\w+)/g, 'exports.$1 = function $1');
-            new Function('exports', src)(exports);
-            return exports;
-          }));
-    loadMod('zones_a.js').then(a => loadMod('zones_b.js').then(b => loadMod('zones_c.js').then(c => {
-      this.zones = [].concat(a.ZONES_A, b.ZONES_B, c.ZONES_C);
-      this.forceUpdate();
-    }))).catch(() => {});
+    const R = window.ROXPY;
+    this.zones = [].concat(R.ZONES_A, R.ZONES_B, R.ZONES_C);
+    // lien direct vers une région : …#village
+    const h = location.hash.slice(1);
+    if (R.REGIONS.some(r => r.key === h)) this.setState({ view: h });
+    else this.forceUpdate();
     this._raf = requestAnimationFrame((t) => this.fxLoop(t));
 
-    this._onKey = (e) => { if (e.key === 'Escape') this.setState({ detail: null, view: this.state.detail ? this.state.view : 'monde' }); };
+    this._onRes = () => this.forceUpdate();
+    window.addEventListener('resize', this._onRes);
+    this._onKey = (e) => { if (e.key !== 'Escape') return; if (this.state.detail) this.setState({ detail: null }); else if (this.state.view !== 'monde') this.goView('monde'); };
     window.addEventListener('keydown', this._onKey);
   }
   componentWillUnmount() {
     cancelAnimationFrame(this._raf);
-    clearInterval(this._foxT);
+    clearTimeout(this._toastT);
     window.removeEventListener('keydown', this._onKey);
+    window.removeEventListener('resize', this._onRes);
   }
 
-  save() {
-    try { return JSON.parse(localStorage.getItem('roxpy_v1')) || {}; } catch (e) { return {}; }
-  }
-
-  // ═══════ définition des vues ═══════
-  views() {
-    return {
-      monde: {
-        src: 'assets/maps/world-map.png', ratio: 1428 / 842, alt: 'Carte du monde RoxPy', fx: 'gold',
-        nodes: [
-          { id: 1, x: 10.2, y: 35.4 }, { id: 2, x: 19.7, y: 41.2 }, { id: 3, x: 30.7, y: 39.3 }, { id: 4, x: 36.0, y: 43.0 }, { id: 5, x: 41.5, y: 37.4 }, { id: 6, x: 45.0, y: 31.0 }, { id: 7, x: 48.5, y: 26.0 },
-          { id: 8, x: 51.2, y: 30.5 }, { id: 9, x: 58.7, y: 35.6 }, { id: 10, x: 67.4, y: 40.4 }, { id: 11, x: 78.4, y: 42.8 }, { id: 12, x: 84.5, y: 36.5 }, { id: 13, x: 89.5, y: 29.5 }, { id: 14, x: 93.5, y: 37.0 }, { id: 15, x: 90.0, y: 45.0 },
-          { id: 16, x: 6.7, y: 80.6 }, { id: 17, x: 15.8, y: 81.2 }, { id: 18, x: 26.8, y: 78.6 }, { id: 19, x: 34.3, y: 75.1 }, { id: 20, x: 39.5, y: 69.0 }, { id: 21, x: 43.5, y: 62.5 }, { id: 22, x: 47.0, y: 56.0 },
-          { id: 23, x: 52.0, y: 60.5 }, { id: 24, x: 56.5, y: 67.5 }, { id: 25, x: 51.0, y: 74.5 }, { id: 26, x: 56.6, y: 80.4 }, { id: 27, x: 62.0, y: 87.0 }, { id: 28, x: 66.8, y: 77.0 },
-          { id: 29, x: 74.5, y: 71.5 }, { id: 30, x: 79.5, y: 64.5 }, { id: 31, x: 85.0, y: 58.5 }, { id: 32, x: 92.0, y: 57.0 }, { id: 33, x: 96.5, y: 62.5 }, { id: 34, x: 96.0, y: 71.5 }, { id: 35, x: 88.7, y: 77.5 },
-        ],
-        regions: [
-          { key: 'foret', title: 'Forêt enchantée — Les bases', x: 11, y: 11, w: 14, h: 9 },
-          { key: 'montagne', title: 'Montagne enneigée — Défis & logique', x: 63, y: 15, w: 18, h: 9 },
-          { key: 'temple', title: 'Temple lunaire — Réflexion & mémoire', x: 17, y: 56, w: 14, h: 9 },
-          { key: 'village', title: 'Village forestier — Créativité & expression', x: 52, y: 56, w: 15, h: 9 },
-          { key: 'sanctuaire', title: 'Sanctuaire RoxPy — Maîtrise ultime', x: 79, y: 82, w: 17, h: 9 },
-        ],
-      },
-      foret: {
-        src: 'assets/maps/forest.png', ratio: 1672 / 941, alt: 'Forêt enchantée', fx: 'fireflies',
-        region: 'FORÊT ENCHANTÉE',
-        nodes: [
-          { id: 1, x: 22.1, y: 53.3 }, { id: 2, x: 36.4, y: 62.0 }, { id: 3, x: 53.7, y: 61.2 },
-          { id: 4, x: 68.3, y: 61.3 }, { id: 5, x: 75.2, y: 47.9 }, { id: 6, x: 82.2, y: 37.3 }, { id: 7, x: 88.4, y: 26.4 },
-        ],
-        regions: [],
-      },
-      montagne: {
-        src: 'assets/maps/snow-mountain.png', ratio: 1672 / 941, alt: 'Montagne enneigée', fx: 'snow',
-        region: 'MONTAGNE ENNEIGÉE',
-        nodes: [
-          { id: 8, x: 12.4, y: 37.6 }, { id: 9, x: 25.0, y: 44.3 }, { id: 10, x: 33.2, y: 55.2 },
-          { id: 11, x: 40.5, y: 47.5 }, { id: 12, x: 52.9, y: 43.1 }, { id: 13, x: 66.6, y: 50.1 },
-          { id: 14, x: 79.6, y: 57.6 }, { id: 15, x: 89.1, y: 66.5 },
-          { id: -1, x: 71.9, y: 88.2 }, { id: -1, x: 51.7, y: 85.9 },
-        ],
-        regions: [],
-      },
-      temple: {
-        src: 'assets/maps/lunar-temple.png', ratio: 1672 / 941, alt: 'Temple lunaire', fx: 'stars',
-        region: 'TEMPLE LUNAIRE',
-        nodes: [
-          { id: 16, x: 19.0, y: 55.3 }, { id: 17, x: 31.8, y: 69.0 }, { id: 18, x: 50.3, y: 72.2 },
-          { id: 19, x: 60.2, y: 58.7 }, { id: 20, x: 78.7, y: 50.3 }, { id: 21, x: 87.5, y: 62.0 }, { id: 22, x: 92.5, y: 75.0 },
-        ],
-        regions: [],
-      },
-    };
+  // vue monde + une vue par région, depuis data/world.js
+  view() {
+    const R = window.ROXPY, r = R.REGIONS.find(x => x.key === this.state.view);
+    if (!r) return Object.assign({ alt: 'Carte du monde RoxPy', fx: 'gold' }, R.OVERVIEW);
+    return { src: r.src, ratio: 1672 / 941, alt: r.nom, fx: r.fx, nodes: r.nodes, coffres: r.coffres || [], region: r, taille: 4.4 };
   }
 
   goView(v) {
     this.setState({ view: v, detail: null });
+    this._centre = null;
+    try { history.replaceState(null, '', v === 'monde' ? location.pathname : '#' + v); } catch (e) {}
   }
   showToast(msg) {
     this.setState({ toast: msg });
@@ -252,7 +211,7 @@ class Component extends DCLogic {
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     const ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, w, h);
-    const mode = this.views()[this.state.view].fx;
+    const mode = this.view().fx;
     if (this._fxMode !== mode || !this.ps) {
       this._fxMode = mode;
       const n = mode === 'snow' ? 130 : mode === 'stars' ? 110 : 80;
@@ -290,155 +249,99 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const save = this.save();
-    const V = this.views()[this.state.view];
-    const xp = save.xp != null ? save.xp : 1250;
-    const level = Math.floor(xp / 400) + 1;
-    const done = (save.badges || [1, 2, 3]).length;
+    const R = window.ROXPY, save = R.lireSave(), V = this.view();
+    const monde = this.state.view === 'monde', done = save.badges.length, prets = R.coffresPrets(save);
+    const curId = R.zoneCourante(save);
+    const cur = V.nodes.find(n => n[0] === curId);
+    const portrait = innerWidth <= 700 && innerHeight > innerWidth;
+    const ouvrirSac = () => { location.href = 'RoxPy.dc.html#inventaire'; };
+    const coffre = () => prets ? ouvrirSac() : this.showToast('🎁 Gagne tous les badges d’une région pour ouvrir son coffre !');
 
     const vals = {
-      streak: save.streak || 4,
-      level, xp: xp.toLocaleString('fr-FR'),
+      streak: save.streak || 0,
+      level: R.niveau(save.xp), xp: save.xp.toLocaleString('fr-FR'),
       mapRef: (el) => { if (el && el.getAttribute('src') !== V.src) el.setAttribute('src', V.src); },
       mapAlt: V.alt,
-      inZone: this.state.view !== 'monde',
+      // sur téléphone, on arrive directement sur la zone à jouer
+      sceneRef: (el) => { if (el && portrait && this._centre !== this.state.view) { this._centre = this.state.view; el.scrollLeft = (cur ? cur[1] / 100 : 0) * el.scrollWidth - el.clientWidth / 2; } },
+      inZone: !monde,
       onBackWorld: () => this.goView('monde'),
       fxRef: (el) => { this._fx = el; },
-      footTitle: this.state.view === 'monde' ? 'Carte du monde' : V.alt,
-      footSub: this.state.view === 'monde' ? 'Ton aventure' : 'Région de ' + V.alt,
-      progLabel: done + ' / 35',
-      progBarStyle: { height: '100%', width: Math.round(done / 35 * 100) + '%', borderRadius: '99px', background: 'linear-gradient(90deg,#73C088,#a8d84f)', boxShadow: '0 0 10px rgba(115,192,136,.7)', transition: 'width .6s ease' },
-      chestBadgeOn: true,
-      chestCount: 2,
-      onChest: () => this.showToast('🪙 Termine toutes les zones d\u2019une région pour ouvrir son coffre !'),
-      toastOn: !!this.state.toast,
-      toastText: this.state.toast,
+      footTitle: V.alt === 'Carte du monde RoxPy' ? 'Carte du monde' : V.alt,
+      footSub: monde ? 'Touche le nom d’une région pour y entrer' : V.region.sous + ' · zones ' + V.region.debut + ' à ' + V.region.fin,
+      progLabel: done + ' / ' + R.NB_ZONES + ' badges',
+      progBarStyle: { height: '100%', width: Math.round(done / R.NB_ZONES * 100) + '%', borderRadius: '99px', background: 'linear-gradient(90deg,#73C088,#a8d84f)', boxShadow: '0 0 10px rgba(115,192,136,.7)', transition: 'width .6s ease' },
+      chestBadgeOn: prets > 0, chestCount: prets,
+      chestSub: prets ? 'À ouvrir dans le Sac !' : save.chests.length + ' / 5 ouverts',
+      onChest: coffre,
+      toastOn: !!this.state.toast, toastText: this.state.toast,
       stopProp: (e) => e.stopPropagation(),
-      mapBoxStyle: {
-        position: 'relative',
-        width: 'min(100%, calc((100vh - 200px) * ' + V.ratio + '))',
-        aspectRatio: String(V.ratio),
-        borderRadius: '18px',
-        boxShadow: '0 20px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(246,183,60,.2)',
-        animation: 'zoneIn .45s ease',
-      },
+      mapBoxStyle: Object.assign({
+        position: 'relative', aspectRatio: String(V.ratio), boxShadow: '0 20px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(246,183,60,.2)', animation: 'zoneIn .45s ease', containerType: 'inline-size',
+      }, portrait ? { height: '100%', maxHeight: '600px' } : { borderRadius: '18px', width: 'min(100%, calc((100vh - 200px) * ' + V.ratio + '))' }),
     };
 
-    // sentier pointillé entre les nouvelles zones (14 → 35, vue monde)
+    // sentier pointillé entre les zones voisines
     vals.trailDots = [];
-    if (this.state.view === 'monde') {
-      const path = V.nodes.filter(n => n.id >= 3).sort((a, b) => a.id - b.id);
-      for (let i = 0; i < path.length - 1; i++) {
-        const a = path[i], b = path[i + 1];
-        const dx = b.x - a.x, dy = (b.y - a.y) * 0.59;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+    if (monde) {
+      for (let i = 0; i < V.nodes.length - 1; i++) {
+        const [, ax, ay] = V.nodes[i], [, bx, by] = V.nodes[i + 1];
+        const dist = Math.hypot(bx - ax, (by - ay) / V.ratio);
         if (dist > 16) continue; // pas de trait entre régions éloignées
-        const steps = Math.max(2, Math.round(dist / 1.6));
-        for (let s = 1; s < steps; s++) {
-          const t = s / steps;
-          const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
-          const dEdge = Math.min(t, 1 - t) * dist;
-          if (dEdge < 2.6) continue; // ne pas coller aux pastilles
+        const steps = Math.max(2, Math.round(dist / 1.5));
+        for (let k = 1; k < steps; k++) {
+          const t = k / steps;
+          if (Math.min(t, 1 - t) * dist < 3) continue; // ne pas coller aux pastilles
           vals.trailDots.push({ style: {
-            position: 'absolute', left: px + '%', top: py + '%', transform: 'translate(-50%,-50%)',
+            position: 'absolute', left: ax + (bx - ax) * t + '%', top: ay + (by - ay) * t + '%', transform: 'translate(-50%,-50%)',
             width: '0.45%', aspectRatio: '1', borderRadius: '50%', pointerEvents: 'none', zIndex: 2,
-            background: 'rgba(255,222,150,.85)', boxShadow: '0 0 6px rgba(255,200,100,.8)',
+            background: 'rgba(255,222,150,.9)', boxShadow: '0 0 6px rgba(255,200,100,.8)',
           } });
         }
       }
     }
 
-    // nodes : statut calculé depuis la sauvegarde
-    const badges = save.badges || [1, 2, 3];
-    const unlocked = Math.max(1, Math.min(35, save.unlocked || 4));
-    // zone « courante » = la première zone débloquée pas encore terminée (là où tu en es vraiment)
-    let currentId = unlocked;
-    for (let z = 1; z <= unlocked; z++) { if (!badges.includes(z)) { currentId = z; break; } }
-    const stOf = (id) => id === -1 ? 'locked' : (badges.includes(id) ? 'done' : (id === currentId ? 'current' : id <= unlocked ? 'done' : 'todo'));
-    const cols = { done: '#73C088', current: '#F6B73C', todo: '#5DADE2', locked: '#6b7690' };
-    const bgs = {
-      done: 'radial-gradient(circle at 35% 28%, rgba(255,255,255,.3), transparent 55%), linear-gradient(180deg, #3f7a50, #24512f)',
-      current: 'radial-gradient(circle at 35% 28%, rgba(255,255,255,.35), transparent 55%), linear-gradient(180deg, #d99a2b, #8f5f14)',
-      todo: 'radial-gradient(circle at 35% 28%, rgba(255,255,255,.25), transparent 55%), linear-gradient(180deg, #2b4a68, #16283c)',
-      locked: 'radial-gradient(circle at 35% 28%, rgba(255,255,255,.18), transparent 55%), linear-gradient(180deg, #3a4257, #232a3c)',
-    };
-    vals.nodes = V.nodes.map(n => {
-      const st = stOf(n.id);
-      const size = st === 'current' ? 5.4 : 4.3;
-      return {
-        title: n.id === -1 ? 'Coffre mystérieux' : 'Zone ' + n.id,
-        label: n.id === -1 ? '🎁' : st === 'done' ? '✓' : String(n.id),
-        onClick: () => {
-          if (st === 'locked') { this.showToast('🎁 Termine toutes les zones de la région pour ouvrir ce coffre !'); return; }
-          this.setState({ detail: { id: n.id, st } });
-          if (st === 'current' || st === 'done') {
-            this.setState({ foxAnim: 'victoire' });
-            if (this._foxVT) clearTimeout(this._foxVT);
-            this._foxVT = setTimeout(() => this.setState({ foxAnim: 'idle' }), 2100);
-          }
-        },
-        style: {
-          position: 'absolute', left: n.x + '%', top: n.y + '%', transform: 'translate(-50%,-50%)',
-          width: size + '%', aspectRatio: '1', borderRadius: '50%',
-          background: bgs[st], border: 'none', padding: 0, zIndex: 3,
-          boxShadow: 'inset 0 0 0 3px ' + cols[st] + ', inset 0 0 0 4.5px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.5)',
-          color: '#fff', fontWeight: 900, fontSize: st === 'current' ? 'min(2.6vh, 1.35vw)' : 'min(2.1vh, 1.1vw)',
-          fontFamily: "'Baloo 2', cursive", lineHeight: 1,
-          display: 'grid', placeItems: 'center',
-          textShadow: '0 1px 4px rgba(0,0,0,.6)',
-          cursor: st === 'locked' ? 'not-allowed' : 'pointer',
-          transition: 'transform .15s, box-shadow .15s',
-        },
-        hoverStyle: { transform: 'translate(-50%,-50%) scale(1.12)', boxShadow: 'inset 0 0 0 3px ' + cols[st] + ', 0 0 0 3px rgba(255,255,255,.5), 0 0 26px ' + cols[st], zIndex: 5 },
-      };
+    // pastilles : la même taille et la même place que celles peintes dans le décor
+    const pastille = (x, y, w, st, label, title, onClick) => ({
+      title, label, onClick,
+      style: {
+        position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(-50%,-50%)', width: w + '%', aspectRatio: '1', borderRadius: '50%',
+        background: R.fondPastille(st), border: 'none', padding: 0, zIndex: st === 'current' ? 4 : 3, boxSizing: 'border-box',
+        boxShadow: 'inset 0 0 0 .3cqw ' + R.STATUTS[st].anneau + ', inset 0 0 0 .42cqw rgba(255,255,255,.3), 0 4px 12px rgba(0,0,0,.5)',
+        color: '#fff', fontWeight: 800, fontSize: w * .42 + 'cqw', fontFamily: "'Baloo 2', cursive", lineHeight: 1,
+        display: 'grid', placeItems: 'center', textShadow: '0 1px 4px rgba(0,0,0,.6)', cursor: 'pointer', transition: 'transform .15s, box-shadow .15s',
+      },
+      hoverStyle: { transform: 'translate(-50%,-50%) scale(1.12)', boxShadow: 'inset 0 0 0 .3cqw ' + R.STATUTS[st].anneau + ', 0 0 0 3px rgba(255,255,255,.5), 0 0 26px ' + R.STATUTS[st].anneau, zIndex: 5 },
     });
-    const cur = V.nodes.find(n => stOf(n.id) === 'current');
+    vals.nodes = V.nodes.map(([id, x, y, w]) => {
+      const st = R.statut(save, id), z = this.zones && this.zones.find(q => q.id === id);
+      return pastille(x, y, w || V.taille, st, st === 'done' ? '✓' : String(id), 'Zone ' + id + (z ? ' · ' + z.titre : ''), () => this.setState({ detail: { id } }));
+    }).concat((V.coffres || []).map(([x, y, w]) => pastille(x, y, w, 'todo', '🎁', 'Coffre de région', coffre)));
     vals.haloStyle = cur ? {
-      position: 'absolute', left: cur.x + '%', top: (cur.y + 0.5) + '%', transform: 'translate(-50%,-50%)',
-      width: '7%', aspectRatio: '1', borderRadius: '50%', pointerEvents: 'none', opacity: 0.55,
-      animation: 'nodePulse 1.8s ease-in-out infinite',
+      position: 'absolute', left: cur[1] + '%', top: cur[2] + '%', transform: 'translate(-50%,-50%)',
+      width: (cur[3] || V.taille) + '%', aspectRatio: '1', borderRadius: '50%', pointerEvents: 'none',
+      animation: 'nodePulse 1.8s ease-in-out infinite', zIndex: 2,
     } : { display: 'none' };
 
-    // hotspots régions (vue monde)
-    vals.regionSpots = (V.regions || []).map(r => ({
-      title: r.title,
-      onClick: () => {
-        if (r.key === 'village' || r.key === 'sanctuaire') { this.showToast(r.key === 'village' ? '🏘️ Village forestier — zones 23 à 28, sur la carte !' : '🔮 Sanctuaire RoxPy — zones 29 à 35, l\u2019épreuve finale !'); return; }
-        this.goView(r.key);
-      },
-      style: {
-        position: 'absolute', left: r.x + '%', top: r.y + '%', width: r.w + '%', height: r.h + '%',
-        background: 'transparent', border: 'none', borderRadius: '14px', cursor: 'pointer', padding: 0,
-        transition: 'outline .15s, background .15s',
-      },
-    }));
-
-    // renard animé (sprites des planches officielles)
-    const stage = Math.max(0, Math.min(2, save.stage || 0));
-    const dir = ['renardeau', 'renard', 'argente'][stage];
-    vals.foxSrc = 'assets/sprites/' + ['renardeau', 'renard', 'argente'][stage] + '/idle1.png';
-    const anchorW = { monde: 10, foret: 11, montagne: 11, temple: 10 };
-    const an = cur ? { x: cur.x, y: cur.y, w: anchorW[this.state.view] || 10 } : { x: -20, y: -20, w: 10 };
-    vals.foxSpriteStyle = { display: 'none' };
-    vals.foxSpriteRef = () => {};
+    // noms de régions cliquables (vue monde)
+    const titres = { foret: [10, 10.5, 15.5, 9], montagne: [65, 14.5, 17, 9], temple: [16.5, 55, 14.5, 9], village: [53.5, 55.5, 14.5, 9], sanctuaire: [80, 82, 17, 9] };
+    vals.regionSpots = !monde ? [] : R.REGIONS.map(r => {
+      const [x, y, w, h] = titres[r.key];
+      return {
+        title: 'Entrer : ' + r.nom + ' — ' + r.sous, onClick: () => this.goView(r.key),
+        style: { position: 'absolute', left: x + '%', top: y + '%', width: w + '%', height: h + '%', background: 'transparent', border: 'none', borderRadius: '14px', cursor: 'pointer', padding: 0, zIndex: 2, transition: 'outline .15s, background .15s' },
+      };
+    });
 
     // détail
     const d = this.state.detail;
     vals.detailOn = !!d;
     if (d) {
-      const z = this.zones.find(zz => zz.id === d.id);
-      const regs = { monde: 'CARTE DU MONDE', foret: 'FORÊT ENCHANTÉE', montagne: 'MONTAGNE ENNEIGÉE', temple: 'TEMPLE LUNAIRE' };
-      const cols2 = { done: '#73C088', current: '#F6B73C', todo: '#5DADE2', locked: '#6b7690' };
-      const glows = { done: 'rgba(115,192,136,.4)', current: 'rgba(246,183,60,.45)', todo: 'rgba(93,173,226,.4)', locked: 'rgba(107,118,144,.3)' };
-      vals.dId = d.id;
-      vals.dPlayHref = 'RoxPy.dc.html#zone-' + d.id;
-      vals.dTitre = z ? z.titre : '…';
-      vals.dIcone = z ? z.icone : '📍';
-      vals.dRegion = V.region || regs[this.state.view];
-      vals.dColor = cols2[d.st];
-      vals.dGlow = glows[d.st];
-      vals.dBg = 'rgba(255,255,255,.06)';
-      vals.dStatus = d.st === 'done' ? '✅ Zone réussie — badge gagné !' : d.st === 'current' ? '⭐ Ta position actuelle — à toi de jouer !' : '⚠️ Tu n\u2019as pas validé les zones précédentes — tu peux quand même tenter celle-ci';
+      const z = this.zones.find(q => q.id === d.id), st = R.statut(save, d.id), c = R.STATUTS[st].anneau;
+      Object.assign(vals, {
+        dId: d.id, dPlayHref: 'RoxPy.dc.html#zone-' + d.id, dTitre: z ? z.titre : '', dIcone: z ? z.icone : '📍',
+        dRegion: R.regionDe(d.id).nom.toUpperCase(), dColor: c, dGlow: c + '66', dBg: 'rgba(255,255,255,.06)', dStatus: R.STATUTS[st].texte,
+      });
       vals.onCloseDetail = () => this.setState({ detail: null });
     }
     return vals;

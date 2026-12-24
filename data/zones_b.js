@@ -1,5 +1,6 @@
-// PyRenard — Zones 14 à 24 : Forêt des Structures (fin) + Collines des Fonctions + Montagne des Objets
-export const ZONES_B = [
+// PyRenard — Zones 14 à 24
+window.ROXPY = window.ROXPY || {};
+ROXPY.ZONES_B = [
 {
 id: 14, titre: "Dictionnaires", icone: "📖", region: 1,
 lecon: [
@@ -63,7 +64,7 @@ sol:"mots = [\"renard\", \"forêt\", \"python\", \"as\"]\nlongueurs = {m: len(m)
 {
 id: 16, titre: "Fonctions", icone: "🧩", region: 2,
 lecon: [
-["p","Bienvenue dans les Collines des Fonctions ! Une fonction est un bloc de code réutilisable. On la définit avec def, elle peut recevoir des paramètres et renvoyer un résultat avec return."],
+["p","Bienvenue au Temple lunaire ! Une fonction est un bloc de code réutilisable. On la définit avec def, elle peut recevoir des paramètres et renvoyer un résultat avec return."],
 ["c","def saluer(nom):\n    return f\"Salut {nom} !\"\n\nmessage = saluer(\"Pixel\")\nprint(message)   # Salut Pixel !"],
 ["p","return renvoie une valeur ET termine la fonction. Sans return, une fonction renvoie None. print affiche, return renvoie : ne les confonds pas !"]
 ],
@@ -275,7 +276,7 @@ sol:"def est_palindrome(texte):\n    t = texte.replace(\" \", \"\").lower()\n   
 {
 id: 23, titre: "POO : classes", icone: "🏗️", region: 3,
 lecon: [
-["p","Bienvenue dans la Montagne des Objets ! Une classe est un plan de fabrication d'objets. __init__ est le constructeur : il initialise les attributs de chaque objet créé. self désigne l'objet lui-même."],
+["p","Bienvenue au Village forestier ! Une classe est un plan de fabrication d'objets. __init__ est le constructeur : il initialise les attributs de chaque objet créé. self désigne l'objet lui-même."],
 ["c","class Renard:\n    def __init__(self, nom):\n        self.nom = nom\n        self.xp = 0\n\npixel = Renard(\"Pixel\")\nprint(pixel.nom)   # Pixel"],
 ["p","Une méthode est une fonction définie dans la classe : elle reçoit toujours self en premier paramètre et peut lire ou modifier les attributs."]
 ],
