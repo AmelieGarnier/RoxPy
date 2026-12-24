@@ -48,6 +48,9 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 .cta{border:none;background:linear-gradient(135deg,#FF8A1E,#F6B73C);color:var(--on-accent);font-weight:800;cursor:pointer;text-decoration:none;transition:filter .15s,transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(255,122,0,.28)}
 .cta:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,122,0,.4);color:var(--on-accent)}
 .cta:active{transform:translateY(1px)}
+.film{transition:transform .15s,box-shadow .15s}
+.film:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent),0 8px 22px rgba(0,0,0,.3)}
+.film:disabled{opacity:1}
 .node{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;padding:0;display:grid;place-items:center;font-family:'Baloo 2',cursive;font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);cursor:pointer;transition:transform .15s}
 .node:hover,.node:focus-visible{transform:translate(-50%,-50%) scale(1.18);z-index:4}
 /* éditeur : la couche colorée et la zone de saisie partagent exactement la même typographie */
@@ -362,6 +365,19 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
             <span style="{{it.rarStyle}}">{{it.rarete}}</span>
             <p style="margin:8px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);font-weight:600">{{it.desc}}</p>
           </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section id="cinematiques" class="card" style="padding:20px 22px;margin-bottom:18px">
+      <div style="font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">🎬 Revoir les cinématiques · {{cineCompte}}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+        <sc-for list="{{cineListe}}" as="c" hint-placeholder-count="14">
+          <button class="film" onClick="{{c.onClick}}" disabled="{{c.off}}" aria-label="{{c.aria}}" style="{{c.style}}">
+            <span style="{{c.rond}}">{{c.face}}</span>
+            <span style="display:block;font-family:'Baloo 2',cursive;font-weight:800;font-size:15.5px;line-height:1.2">{{c.nom}}</span>
+            <span style="display:block;font-size:12px;font-weight:600;color:#dbe4f2">{{c.quand}}</span>
+          </button>
         </sc-for>
       </div>
     </section>
@@ -1594,6 +1610,38 @@ def _pr_repl(line):
           boxShadow: c.pret ? '0 0 0 2px #F6B73C, 0 0 24px rgba(246,183,60,.4)' : 'none' },
       };
     });
+    // galerie : chaque cinématique déjà débloquée peut être revue, sans rien changer à la partie
+    const vu = save.cine || {};
+    const films = [
+      [[1], 'Le réveil', 'Premier lancement'],
+      [[3], 'Découverte de la forêt', 'Entrée dans la zone 1'],
+      [[4], 'La relique de la forêt', 'Badge de la zone 7'],
+      [[7, 8], 'Arrivée dans la montagne', 'Entrée dans la zone 8'],
+      [[10], 'L’escalade du rocher', 'Badge de la zone 11'],
+      [[2, 5], 'L’évolution en Renard', 'Badge de la zone 15', save.stage >= 1],
+      [[9], 'Le Temple lunaire', 'Entrée dans la zone 16'],
+      [[11], 'Le portail lunaire', 'Badge de la zone 18'],
+      [[12], 'Le souvenir du renardeau', 'Badge de la zone 20'],
+      [[13, 14], 'Le Renard argenté', 'Badge de la zone 22', save.stage >= 2, 14],
+      [[15], 'Le Village forestier', 'Entrée dans la zone 23'],
+      [[16], 'Le Sanctuaire', 'Entrée dans la zone 29'],
+      [[17], 'Avant le Grand Examen', 'Entrée dans la zone 35'],
+      [[18, 19], 'La victoire', 'Badge de la zone 35', false, 19],
+    ];
+    vals.cineListe = films.map(([v, nom, quand, acquis, img]) => {
+      const ok = !!(vu[v[0]] || acquis);
+      return {
+        nom: ok ? nom : '???', quand, off: !ok, face: ok ? '▶' : '🔒',
+        aria: ok ? 'Revoir : ' + nom : 'Cinématique à débloquer : ' + quand,
+        onClick: () => this.playVideos(v.map(n => this.vid(n))),
+        rond: { width: '38px', height: '38px', borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: '15px', marginBottom: 'auto',
+          background: ok ? 'linear-gradient(135deg,#FF8A1E,#F6B73C)' : 'rgba(255,255,255,.12)', color: '#1a130b' },
+        style: { aspectRatio: '16/10', borderRadius: '16px', border: 'none', padding: '12px 14px', textAlign: 'left', color: '#fff', fontFamily: 'inherit',
+          display: 'flex', flexDirection: 'column', alignItems: 'flex-start', cursor: ok ? 'pointer' : 'default', textShadow: '0 1px 6px rgba(0,0,0,.8)',
+          background: ok ? 'linear-gradient(180deg, rgba(8,13,26,.1) 35%, rgba(8,13,26,.88)), url(assets/video/vignettes/' + (img || v[0]) + '.webp) center / cover' : 'linear-gradient(180deg,#26365a,#141d33)' },
+      };
+    });
+    vals.cineCompte = vals.cineListe.filter(c => !c.off).length + ' / ' + films.length;
     vals.badgesFull = zones.map(z => {
       const earned = save.badges.includes(z.id);
       const r = R[z.region];

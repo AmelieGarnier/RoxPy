@@ -55,6 +55,8 @@ Trois façons d'explorer :
 
 Ta progression (badges, zones débloquées, évolution du renard) est **sauvegardée automatiquement** dans ton navigateur. Tu peux fermer l'onglet ou éteindre l'ordinateur : tout est là au retour.
 
+🎬 Chaque cinématique se lance une seule fois pendant l'aventure ; tu peux ensuite la revoir quand tu veux dans le **🎒 Sac**.
+
 ⚠️ La sauvegarde est liée à ton navigateur et ton appareil. Elle est effacée si tu supprimes les données de navigation.
 
 ## 🛡️ Anti-triche & sécurité
