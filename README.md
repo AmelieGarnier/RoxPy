@@ -145,6 +145,15 @@ Télécharge le projet (bouton **Code → Download ZIP**), décompresse-le et ou
 - **Progression des 35 zones** : inspirée du parcours **[30 Days Of Python](https://github.com/Asabeneh/30-Days-Of-Python)** d'Asabeneh, réadapté en aventure ludique.
 - **Vibe codé avec Claude Code & Design**
 
+## 📄 Licence
+
+© 2026 Amélie Garnier
+
+- **Le code** est sous licence **MIT** : tu peux le réutiliser et le modifier, en gardant la mention de l'autrice.
+- **L'univers du jeu** (illustrations, vidéos, histoire, leçons, exercices et nom RoxPy) : **tous droits réservés**. Tu peux y jouer, l'utiliser en classe et partager son lien, mais pas le republier sans accord.
+
+Détails dans le fichier [LICENSE](LICENSE).
+
 ---
 
 Fait avec 🧡 pour tous les renardeaux qui veulent apprendre Python.
