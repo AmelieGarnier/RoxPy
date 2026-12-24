@@ -7,7 +7,9 @@ Tu incarnes un renardeau curieux qui part explorer un monde magique. À chaque z
 
 ## 🎬 Bande-annonce
 
-<video src="https://github.com/user-attachments/assets/73e56455-cbe9-4384-9391-0f80e4930e5e" controls></video>
+[![Bande-annonce de RoxPy](assets/bande-annonce.webp)](https://ameliegarnier.github.io/RoxPy/assets/video/B.A.mp4)
+
+▶️ **[Voir la bande-annonce complète, avec le son](https://ameliegarnier.github.io/RoxPy/assets/video/B.A.mp4)** (40 s)
 
 ## ▶️ Jouer maintenant
 
