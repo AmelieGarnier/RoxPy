@@ -205,7 +205,7 @@ hints:["Trois cas → if, elif, else.","if temperature < 0: ... elif temperature
 sol:"temperature = 15\nif temperature < 0:\n    print(\"Gelé\")\nelif temperature < 20:\n    print(\"Frais\")\nelse:\n    print(\"Chaud\")"}
 ],
 quiz: [
-{q:"Que manque-t-il : if x > 3\\n    print(x) ?", opts:["Rien","Les deux-points après x > 3","Des parenthèses autour du if"], a:1},
+{q:"Que manque-t-il dans ce code ?\nif x > 3\n    print(x)", opts:["Rien","Les deux-points après x > 3","Des parenthèses autour du if"], a:1},
 {q:"Combien d'espaces d'indentation par convention ?", opts:["2","4","8"], a:1},
 {q:"Quand s'exécute le bloc else ?", opts:["Toujours","Si le if est vrai","Si aucune condition précédente n'est vraie"], a:2},
 {q:"elif est l'abréviation de…", opts:["else if","element if","elsif"], a:0}

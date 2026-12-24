@@ -138,7 +138,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         <div style="font-size:13px;font-weight:800;color:var(--muted)">{{plProgress}}</div>
       </div>
       <div style="height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:20px"><div style="{{plBarStyle}}"></div></div>
-      <div style="font-size:17px;font-weight:700;line-height:1.5;margin-bottom:16px">{{plQ}}</div>
+      <div style="font-size:17px;font-weight:700;line-height:1.5;margin-bottom:16px;white-space:pre-wrap">{{plQ}}</div>
       <div style="display:flex;flex-direction:column;gap:10px">
         <sc-for list="{{plOpts}}" as="o" hint-placeholder-count="3">
           <button style="{{o.style}}" onClick="{{o.onClick}}">{{o.text}}</button>
@@ -525,7 +525,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
               <div style="font-family:'Baloo 2',cursive;font-weight:800;font-size:18px">❓ Quiz du badge</div>
               <div style="font-size:12.5px;font-weight:800;color:var(--muted)">{{quizProgress}}</div>
             </div>
-            <div style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:14px">{{quizQ}}</div>
+            <div style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:14px;white-space:pre-wrap">{{quizQ}}</div>
             <div style="display:flex;flex-direction:column;gap:9px">
               <sc-for list="{{quizOpts}}" as="o" hint-placeholder-count="3">
                 <button style="{{o.style}}" onClick="{{o.onClick}}">{{o.text}}</button>
@@ -1662,9 +1662,9 @@ def _pr_repl(line):
   }
 
   optStyle(state) {
-    const base = { padding: '12px 16px', borderRadius: '12px', border: '2px solid var(--border)', background: 'var(--card2)', color: 'var(--text)', fontSize: '14px', fontWeight: 700, cursor: 'pointer', textAlign: 'left', lineHeight: 1.4, fontFamily: "'Poppins',sans-serif" };
-    if (state === 'good') { base.borderColor = 'var(--green)'; base.background = 'var(--green-soft)'; base.color = 'var(--green)'; }
-    if (state === 'bad') { base.borderColor = '#e0776a'; base.background = 'color-mix(in oklab, #e0776a 12%, var(--card))'; base.color = '#c85548'; }
+    const base = { padding: '12px 16px', borderRadius: '12px', border: '2px solid var(--border)', background: 'var(--card2)', color: 'var(--text)', fontSize: '14px', fontWeight: 700, cursor: 'pointer', textAlign: 'left', whiteSpace: 'pre-wrap', lineHeight: 1.4, fontFamily: "'Poppins',sans-serif" };
+    if (state === 'good') { base.border = '2px solid var(--green)'; base.background = 'var(--green-soft)'; base.color = 'var(--green)'; }
+    if (state === 'bad') { base.border = '2px solid #e0776a'; base.background = 'color-mix(in oklab, #e0776a 12%, var(--card))'; base.color = '#c85548'; }
     if (state === 'dim') { base.opacity = .55; base.cursor = 'default'; }
     return base;
   }
